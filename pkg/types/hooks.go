@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 )
 
 // AgentConfigHook is a hook that can be used to configure the agent.

@@ -10,13 +10,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/auth"
-	"github.com/obot-platform/nanobot/pkg/confirm"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/mcp/auditlogs"
-	"github.com/obot-platform/nanobot/pkg/runtime"
-	"github.com/obot-platform/nanobot/pkg/session"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/auth"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/confirm"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp/auditlogs"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/runtime"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/session"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 	"github.com/spf13/cobra"
 )
 
@@ -36,12 +36,12 @@ type Run struct {
 	BlockLoopback                bool              `usage:"Block MCP HTTP requests to loopback IP addresses"`
 	BlockPrivateIP               bool              `usage:"Block MCP HTTP requests to private IP addresses"`
 	BlockLinkLocal               bool              `usage:"Block MCP HTTP requests to link-local IP addresses"`
-	n                            *Nanobot
+	n                            *Boeingbot
 }
 
 type Auth auth.Auth
 
-func NewRun(n *Nanobot) *Run {
+func NewRun(n *Boeingbot) *Run {
 	return &Run{
 		n: n,
 	}
@@ -50,41 +50,41 @@ func NewRun(n *Nanobot) *Run {
 func (r *Run) Customize(cmd *cobra.Command) {
 	cmd.Args = cobra.NoArgs
 	cmd.Use = "run [flags]"
-	cmd.Short = "Run the nanobot"
-	cmd.Long = `Run the nanobot using the specified configuration.
+	cmd.Short = "Run the boeingbot"
+	cmd.Long = `Run the boeingbot using the specified configuration.
 
-If a configuration is not specified with the --config flag, the nanobot.yaml in the .nanobot/ directory
-will be used if it exists. Otherwise, the markdown files in the .nanobot/agents/ subdirectory
+If a configuration is not specified with the --config flag, the boeingbot.yaml in the .boeingbot/ directory
+will be used if it exists. Otherwise, the markdown files in the .boeingbot/agents/ subdirectory
 will be used as the configuration.
 
 To change the configuration location, use the --config flag. The same rules apply:
-- If --config is a file, then it will be used as the nanobot.yaml file.
+- If --config is a file, then it will be used as the boeingbot.yaml file.
 - If --config is a directory, then:
-	- If a nanobot.yaml file is found at the specified location, it will be used.
-	- If no nanobot.yaml file is found, the markdown files in the agents/ subdirectory will be used.
+	- If a boeingbot.yaml file is found at the specified location, it will be used.
+	- If no boeingbot.yaml file is found, the markdown files in the agents/ subdirectory will be used.
 
 The --config flag may be repeated to merge multiple configurations. Later --config values override
 earlier ones. The first config path is also used as the local config workspace for things like skills
 and local MCP CLI state, so it must be a local directory.
 
-The configuration location can also be a URL, in which case the contents will be treated as a nanobot.yaml file.
+The configuration location can also be a URL, in which case the contents will be treated as a boeingbot.yaml file.
 
 Lastly, the configuration location can be a GitHub repository in the form of "owner/repo". For the time being, this
-only supports YAML configuration files (i.e., nanobot.yaml) and not a directory of markdown files.
+only supports YAML configuration files (i.e., boeingbot.yaml) and not a directory of markdown files.
 `
 
 	cmd.Example = `
-  # Run the nanobot.yaml, if found, otherwise the markdown files in the .nanobot/agents/ directory
-  nanobot run
+  # Run the boeingbot.yaml, if found, otherwise the markdown files in the .boeingbot/agents/ directory
+  boeingbot run
 
-  # Run with the nanobot.yaml or agent markdown files in the GitHub repo github.com/example/nanobot
-  nanobot run --config example/nanobot
+  # Run with the boeingbot.yaml or agent markdown files in the GitHub repo github.com/example/boeingbot
+  boeingbot run --config example/boeingbot
 
-  # Run the nanobot.yaml at the URL
-  nanobot run --config https://....
+  # Run the boeingbot.yaml at the URL
+  boeingbot run --config https://....
 
   # Merge multiple configs, with later values overriding earlier ones
-  nanobot run -c .nanobot/ -c ./team.yaml -c ./local.yaml
+  boeingbot run -c .boeingbot/ -c ./team.yaml -c ./local.yaml
 `
 }
 

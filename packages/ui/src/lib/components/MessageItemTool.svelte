@@ -205,14 +205,14 @@
 <div class="flex w-full flex-wrap items-start justify-start gap-2 p-2">
 	{#if item.output && item.output.content}
 		{#each item.output.content as contentItem, i (i)}
-			{#if contentItem.type === 'resource' && contentItem.resource && isUIResource(contentItem) && !contentItem.resource._meta?.['ai.nanobot.meta/workspace']}
+			{#if contentItem.type === 'resource' && contentItem.resource && isUIResource(contentItem) && !contentItem.resource._meta?.['ai.boeingbot.meta/workspace']}
 				<MessageItemUI
 					item={contentItem}
 					{onSend}
 					style={getStyle(contentItem, singleUIResource)}
 				/>
 			{/if}
-			{#if contentItem.type === 'image' && !contentItem._meta?.['ai.nanobot.meta/skip-truncation']}
+			{#if contentItem.type === 'image' && !contentItem._meta?.['ai.boeingbot.meta/skip-truncation']}
 				<img
 					src="data:{contentItem.mimeType};base64,{contentItem.data}"
 					alt="Tool output"

@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/safehttp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/safehttp"
 	"golang.org/x/oauth2"
 )
 

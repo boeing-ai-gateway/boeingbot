@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/skillformat"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/skillformat"
 )
 
 func createZIP(t *testing.T, files map[string]string) []byte {

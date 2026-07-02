@@ -11,9 +11,9 @@ import (
 
 	"log/slog"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/envvar"
-	"github.com/obot-platform/nanobot/pkg/version"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/envvar"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/version"
 	"go.opentelemetry.io/otel/attribute"
 )
 
@@ -68,13 +68,13 @@ func (c ClientOption) Complete() ClientOption {
 		c.TokenStorage = NewDefaultLocalStorage()
 	}
 	if c.OAuthClientName == "" {
-		c.OAuthClientName = "Nanobot MCP Client"
+		c.OAuthClientName = "Boeingbot MCP Client"
 	}
 	if c.ClientName == "" {
-		c.ClientName = "nanobot"
+		c.ClientName = "boeingbot"
 		c.ClientVersion = version.Get().String()
 	} else {
-		c.ClientName += fmt.Sprintf(" (via nanobot %s)", version.Get().String())
+		c.ClientName += fmt.Sprintf(" (via boeingbot %s)", version.Get().String())
 	}
 	c.ignoreEvents = c.OnMessage == nil && c.OnNotify == nil && c.OnLogging == nil &&
 		c.OnRoots == nil && c.OnSampling == nil && c.OnElicit == nil

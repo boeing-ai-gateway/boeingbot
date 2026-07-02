@@ -10,10 +10,10 @@ import (
 
 	"log/slog"
 
-	llmProgress "github.com/obot-platform/nanobot/pkg/llm/progress"
-	"github.com/obot-platform/nanobot/pkg/log"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	llmProgress "github.com/boeing-ai-gateway/boeingbot/pkg/llm/progress"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/log"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 func progressResponse(ctx context.Context, agentName, modelName string, resp *http.Response, progressToken any) (response Response, seen bool, toolCallPolicyViolation string, err error) {
@@ -45,9 +45,9 @@ func progressResponse(ctx context.Context, agentName, modelName string, resp *ht
 			body = strings.TrimSpace(body)
 
 			// Check for tool call policy violation marker from the proxy.
-			if strings.HasPrefix(body, `{"obot_tool_call_policy_violation"`) {
+			if strings.HasPrefix(body, `{"boeing_tool_call_policy_violation"`) {
 				var v struct {
-					Violation string `json:"obot_tool_call_policy_violation"`
+					Violation string `json:"boeing_tool_call_policy_violation"`
 				}
 				if err := json.Unmarshal([]byte(body), &v); err == nil {
 					toolCallPolicyViolation = v.Violation

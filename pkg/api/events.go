@@ -10,9 +10,9 @@ import (
 
 	"log/slog"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/servers/agent"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/agent"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 type flusher interface {
@@ -216,7 +216,7 @@ func Events(rw http.ResponseWriter, req *http.Request) error {
 	}
 
 	events := make(chan mcp.Message)
-	subClient, err := mcp.NewClient(req.Context(), "nanobot.ui", apiContext.MCPServer, mcp.ClientOption{
+	subClient, err := mcp.NewClient(req.Context(), "boeingbot.ui", apiContext.MCPServer, mcp.ClientOption{
 		OnElicit: func(ctx context.Context, msg mcp.Message, _ mcp.ElicitRequest) (mcp.ElicitResult, error) {
 			select {
 			case events <- msg:

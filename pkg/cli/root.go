@@ -13,28 +13,28 @@ import (
 	"strings"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/api"
-	"github.com/obot-platform/nanobot/pkg/auth"
-	"github.com/obot-platform/nanobot/pkg/cmd"
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/config"
-	"github.com/obot-platform/nanobot/pkg/llm"
-	"github.com/obot-platform/nanobot/pkg/log"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/mcp/auditlogs"
-	"github.com/obot-platform/nanobot/pkg/runtime"
-	"github.com/obot-platform/nanobot/pkg/server"
-	"github.com/obot-platform/nanobot/pkg/session"
-	"github.com/obot-platform/nanobot/pkg/telemetry"
-	"github.com/obot-platform/nanobot/pkg/types"
-	"github.com/obot-platform/nanobot/pkg/version"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/api"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/auth"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/cmd"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/config"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/llm"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/log"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp/auditlogs"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/runtime"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/server"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/session"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/telemetry"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/version"
 	"github.com/spf13/cobra"
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
 	"sigs.k8s.io/yaml"
 )
 
 func New() *cobra.Command {
-	n := &Nanobot{}
+	n := &Boeingbot{}
 
 	root := cmd.Command(n,
 		NewCall(n),
@@ -44,18 +44,18 @@ func New() *cobra.Command {
 	return root
 }
 
-type Nanobot struct {
+type Boeingbot struct {
 	Debug                         bool     `usage:"Enable debug logging"`
 	Trace                         bool     `usage:"Enable trace logging"`
 	Env                           []string `usage:"Environment variables to set in the form of KEY=VALUE, or KEY to load from current environ" short:"e"`
-	EnvFile                       string   `usage:"Path to the environment file (default: ./nanobot.env)" default:"./nanobot.env"`
+	EnvFile                       string   `usage:"Path to the environment file (default: ./boeingbot.env)" default:"./boeingbot.env"`
 	EmptyEnv                      bool     `usage:"Do not load environment variables from the environment by default"`
-	DefaultModel                  string   `usage:"Default model to use for completions" default:"gpt-4.1" env:"NANOBOT_DEFAULT_MODEL" name:"default-model"`
-	DefaultMiniModel              string   `usage:"Default model to use for things like thread summaries" default:"gpt-4.1" env:"NANOBOT_DEFAULT_MINI_MODEL" name:"default-mini-model"`
-	OAuthClientIDMetadataDocument string   `usage:"OAuth client ID metadata document URL for MCP server OAuth flows" env:"NANOBOT_OAUTH_CLIENT_ID_METADATA_DOCUMENT" name:"oauth-client-id-metadata-document"`
+	DefaultModel                  string   `usage:"Default model to use for completions" default:"gpt-4.1" env:"BOEINGBOT_DEFAULT_MODEL" name:"default-model"`
+	DefaultMiniModel              string   `usage:"Default model to use for things like thread summaries" default:"gpt-4.1" env:"BOEINGBOT_DEFAULT_MINI_MODEL" name:"default-mini-model"`
+	OAuthClientIDMetadataDocument string   `usage:"OAuth client ID metadata document URL for MCP server OAuth flows" env:"BOEINGBOT_OAUTH_CLIENT_ID_METADATA_DOCUMENT" name:"oauth-client-id-metadata-document"`
 	MaxConcurrency                int      `usage:"The maximum number of concurrent tasks in a parallel loop" default:"10" hidden:"true"`
-	Chdir                         string   `usage:"Change directory to this path before running the nanobot" default:"." short:"C"`
-	State                         string   `usage:"Path to the state file" default:"./nanobot.db"`
+	Chdir                         string   `usage:"Change directory to this path before running the boeingbot" default:"." short:"C"`
+	State                         string   `usage:"Path to the state file" default:"./boeingbot.db"`
 	ConfigPath                    []string `usage:"Configuration file, directory, URL, or repo ref. Repeat to merge multiple configs; later entries override earlier ones" name:"config" short:"c"`
 	ExcludeBuiltInAgents          bool     `usage:"Exclude built-in agents from the configuration"`
 
@@ -81,7 +81,7 @@ func ensureDirectoryForDSN(dsn string) error {
 	return os.MkdirAll(dir, 0o700)
 }
 
-func (n *Nanobot) DSN() string {
+func (n *Boeingbot) DSN() string {
 	dsn := os.Expand(n.State, func(s string) string {
 		if s == "XDG_CONFIG_HOME" {
 			userConfigDir, err := os.UserConfigDir()
@@ -102,13 +102,13 @@ func (n *Nanobot) DSN() string {
 	return dsn
 }
 
-func (n *Nanobot) Customize(cmd *cobra.Command) {
-	cmd.Short = "Nanobot: Build MCP Agents"
+func (n *Boeingbot) Customize(cmd *cobra.Command) {
+	cmd.Short = "Boeingbot: Build MCP Agents"
 	cmd.CompletionOptions.HiddenDefaultCmd = true
 	cmd.Version = version.Get().String()
 }
 
-func (n *Nanobot) PersistentPre(cmd *cobra.Command, _ []string) error {
+func (n *Boeingbot) PersistentPre(cmd *cobra.Command, _ []string) error {
 	if n.Chdir != "." {
 		if err := os.Chdir(n.Chdir); err != nil {
 			return fmt.Errorf("failed to change directory to %s: %w", n.Chdir, err)
@@ -158,7 +158,7 @@ func display(obj any, format string) bool {
 	return false
 }
 
-func (n *Nanobot) llmConfig() llm.Config {
+func (n *Boeingbot) llmConfig() llm.Config {
 	return llm.Config{
 		DefaultModel:     n.DefaultModel,
 		DefaultMiniModel: n.DefaultMiniModel,
@@ -179,7 +179,7 @@ func (n *Nanobot) llmConfig() llm.Config {
 	}
 }
 
-func (n *Nanobot) loadEnv() (map[string]string, error) {
+func (n *Boeingbot) loadEnv() (map[string]string, error) {
 	env := map[string]string{}
 	cwd, err := os.Getwd()
 	if err == nil {
@@ -196,7 +196,7 @@ func (n *Nanobot) loadEnv() (map[string]string, error) {
 
 	data, err := os.ReadFile(n.EnvFile)
 	if errors.Is(err, fs.ErrNotExist) {
-		if n.EnvFile != "./nanobot.env" {
+		if n.EnvFile != "./boeingbot.env" {
 			return nil, err
 		}
 	} else {
@@ -210,8 +210,8 @@ func (n *Nanobot) loadEnv() (map[string]string, error) {
 		}
 	}
 
-	if _, ok := env["NANOBOT_MCP"]; !ok {
-		env["NANOBOT_MCP"] = "true"
+	if _, ok := env["BOEINGBOT_MCP"]; !ok {
+		env["BOEINGBOT_MCP"] = "true"
 	}
 
 	for _, kv := range n.Env {
@@ -225,19 +225,19 @@ func (n *Nanobot) loadEnv() (map[string]string, error) {
 	return env, nil
 }
 
-func (n *Nanobot) ReadConfig(ctx context.Context, cfgPaths []string, includeDefaultAgents bool, opts ...runtime.Options) (*types.Config, error) {
+func (n *Boeingbot) ReadConfig(ctx context.Context, cfgPaths []string, includeDefaultAgents bool, opts ...runtime.Options) (*types.Config, error) {
 	cfg, _, err := config.LoadMany(ctx, cfgPaths, includeDefaultAgents, complete.Complete(opts...).Profiles...)
 	return cfg, err
 }
 
-func (n *Nanobot) ConfigPaths() []string {
+func (n *Boeingbot) ConfigPaths() []string {
 	if len(n.ConfigPath) == 0 {
 		return []string{config.DefaultConfigPath}
 	}
 	return n.ConfigPath
 }
 
-func (n *Nanobot) RuntimeConfigDir() string {
+func (n *Boeingbot) RuntimeConfigDir() string {
 	return runtimeConfigDir(n.ConfigPath)
 }
 
@@ -260,11 +260,11 @@ func runtimeConfigDir(configPaths []string) string {
 	return configPath
 }
 
-func (n *Nanobot) GetRuntime(ctx context.Context, opts ...runtime.Options) (*runtime.Runtime, error) {
+func (n *Boeingbot) GetRuntime(ctx context.Context, opts ...runtime.Options) (*runtime.Runtime, error) {
 	return runtime.NewRuntime(ctx, n.llmConfig(), opts...)
 }
 
-func (n *Nanobot) Run(cmd *cobra.Command, _ []string) error {
+func (n *Boeingbot) Run(cmd *cobra.Command, _ []string) error {
 	return cmd.Help()
 }
 
@@ -276,7 +276,7 @@ type mcpOpts struct {
 	StartUI            bool
 }
 
-func (n *Nanobot) runMCP(ctx context.Context, baseConfig types.ConfigFactory, runt *runtime.Runtime, oauthCallbackHandler mcp.CallbackServer, auditLogCollector *auditlogs.Collector, store *session.Store, opts mcpOpts) error {
+func (n *Boeingbot) runMCP(ctx context.Context, baseConfig types.ConfigFactory, runt *runtime.Runtime, oauthCallbackHandler mcp.CallbackServer, auditLogCollector *auditlogs.Collector, store *session.Store, opts mcpOpts) error {
 	envProvider := func() (map[string]string, error) {
 		return n.loadEnv()
 	}
@@ -324,7 +324,7 @@ func (n *Nanobot) runMCP(ctx context.Context, baseConfig types.ConfigFactory, ru
 
 	httpServer, err := mcp.NewHTTPServer(ctx, envProvider, mcpServer, mcp.HTTPServerOptions{
 		HealthCheckPath:   opts.HealthzPath,
-		RunHealthChecker:  opts.HealthzPath != "" && os.Getenv("NANOBOT_DISABLE_HEALTH_CHECKER") != "true",
+		RunHealthChecker:  opts.HealthzPath != "" && os.Getenv("BOEINGBOT_DISABLE_HEALTH_CHECKER") != "true",
 		SessionStore:      sessionManager,
 		AuditLogCollector: auditLogCollector,
 	})
@@ -349,7 +349,7 @@ func (n *Nanobot) runMCP(ctx context.Context, baseConfig types.ConfigFactory, ru
 
 	s := &http.Server{
 		Addr: address,
-		Handler: otelhttp.NewHandler(api.Cors(handler), "nanobot/http",
+		Handler: otelhttp.NewHandler(api.Cors(handler), "boeingbot/http",
 			otelhttp.WithFilter(func(req *http.Request) bool {
 				switch req.URL.Path {
 				case "/mcp/chat", "/mcp/ui", opts.HealthzPath:

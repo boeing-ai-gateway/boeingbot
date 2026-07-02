@@ -1,4 +1,4 @@
-package obotmcp
+package boeingmcp
 
 import (
 	"context"
@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 var (
@@ -19,7 +19,7 @@ var (
 	}
 
 	// reservedServerNamePrefixes contains prefixes that cannot be used for dynamic MCP servers
-	reservedServerNamePrefixes = []string{"nanobot."}
+	reservedServerNamePrefixes = []string{"boeingbot."}
 )
 
 // DynamicMCPServersSessionKey is the session key for storing dynamically added MCP servers
@@ -93,7 +93,7 @@ func (s *Server) addMCPServer(ctx context.Context, params AddMCPServerParams) (m
 		return nil, mcp.ErrRPCInternal.WithMessage("no session found")
 	}
 
-	// Validate that the URL hostname+port matches the MCP_SERVER_SEARCH_URL host (Obot host)
+	// Validate that the URL hostname+port matches the MCP_SERVER_SEARCH_URL host (Boeing host)
 	envMap := session.GetEnvMap()
 	searchURL, ok := envMap["MCP_SERVER_SEARCH_URL"]
 	if !ok || strings.TrimSpace(searchURL) == "" {

@@ -11,7 +11,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/obot-platform/nanobot/pkg/skillformat"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/skillformat"
 )
 
 type publishArtifactParams struct {
@@ -30,7 +30,7 @@ func (s *Server) publishArtifact(ctx context.Context, params publishArtifactPara
 		return nil, fmt.Errorf("workflowName is required")
 	}
 
-	cfg, err := getObotConfig(ctx)
+	cfg, err := getBoeingConfig(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -88,7 +88,7 @@ func (s *Server) publishArtifact(ctx context.Context, params publishArtifactPara
 
 	msg := fmt.Sprintf("Published %s v%d", apiResp.Name, apiResp.LatestVersion)
 	if apiResp.LatestVersion == 1 {
-		msg += ". This artifact is currently only visible to its owner. Use setArtifactSubjects to share it with users, groups, or all Obot users."
+		msg += ". This artifact is currently only visible to its owner. Use setArtifactSubjects to share it with users, groups, or all Boeing users."
 	}
 
 	return &publishResult{

@@ -112,15 +112,15 @@
 	}
 
 	function isOAuthElicitation(): boolean {
-		return Boolean(elicitation._meta?.['ai.nanobot.meta/oauth-url']);
+		return Boolean(elicitation._meta?.['ai.boeingbot.meta/oauth-url']);
 	}
 
 	function getOAuthUrl(): string {
-		return elicitation._meta?.['ai.nanobot.meta/oauth-url'] as string;
+		return elicitation._meta?.['ai.boeingbot.meta/oauth-url'] as string;
 	}
 
 	function getServerName(): string {
-		return (elicitation._meta?.['ai.nanobot.meta/server-name'] as string) || 'MCP Server';
+		return (elicitation._meta?.['ai.boeingbot.meta/server-name'] as string) || 'MCP Server';
 	}
 
 	function openOAuthLink() {
@@ -140,11 +140,11 @@
 
 	// Question elicitation functions
 	function isQuestionElicitation(): boolean {
-		return Boolean(elicitation._meta?.['ai.nanobot.meta/question']);
+		return Boolean(elicitation._meta?.['ai.boeingbot.meta/question']);
 	}
 
 	const questions: QuestionData[] = $derived.by(() => {
-		const raw = elicitation._meta?.['ai.nanobot.meta/question'];
+		const raw = elicitation._meta?.['ai.boeingbot.meta/question'];
 		if (!raw) return [];
 
 		if (typeof raw === 'string') {

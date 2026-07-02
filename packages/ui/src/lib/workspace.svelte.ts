@@ -248,11 +248,11 @@ export class WorkspaceService {
 
 	async load(): Promise<void> {
 		const workspaceResources = await this.#client.listResources({
-			prefix: "nanobot://workspaces/",
+			prefix: "boeingbot://workspaces/",
 		});
 
 		this.workspaces = workspaceResources.resources.map((resource) => ({
-			id: resource.uri.replace("nanobot://workspaces/", ""),
+			id: resource.uri.replace("boeingbot://workspaces/", ""),
 			name: resource.name,
 			created:
 				(resource._meta?.created as string) ?? new SvelteDate().toISOString(),
@@ -290,7 +290,7 @@ export class WorkspaceService {
 			"update_workspace",
 			{
 				payload: {
-					uri: `nanobot://workspaces/${workspace.id}`,
+					uri: `boeingbot://workspaces/${workspace.id}`,
 					name: workspace.name,
 					order: workspace.order,
 					color: workspace.color,
@@ -312,7 +312,7 @@ export class WorkspaceService {
 
 		await this.#client.callMCPTool<string>("delete_workspace", {
 			payload: {
-				uri: `nanobot://workspaces/${id}`,
+				uri: `boeingbot://workspaces/${id}`,
 			},
 		});
 

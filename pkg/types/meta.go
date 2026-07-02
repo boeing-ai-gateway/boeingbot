@@ -6,14 +6,14 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 )
 
 var (
-	MetaPrefix          = "ai.nanobot.meta/"
+	MetaPrefix          = "ai.boeingbot.meta/"
 	ToolCallConfirmType = "toolcall/confirm"
 
-	AsyncMetaKey = "ai.nanobot.async"
+	AsyncMetaKey = "ai.boeingbot.async"
 )
 
 type ToolCallConfirm struct {
@@ -121,7 +121,7 @@ func Meta(m map[string]any) map[string]any {
 	if m == nil {
 		return nil
 	}
-	return map[string]any{MetaNanobot: m}
+	return map[string]any{MetaBoeingbot: m}
 }
 
 func IsModelTool(t mcp.Tool) bool {

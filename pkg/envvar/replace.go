@@ -9,7 +9,7 @@ import (
 
 	"log/slog"
 
-	"github.com/obot-platform/nanobot/pkg/expr"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/expr"
 )
 
 func ReplaceString(envs map[string]string, str string) string {

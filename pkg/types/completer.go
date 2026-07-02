@@ -6,9 +6,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/uuid"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/uuid"
 )
 
 type Completer interface {
@@ -81,7 +81,7 @@ type CompletionProgress struct {
 	Item      CompletionItem `json:"item,omitempty"`
 }
 
-const CompletionProgressMetaKey = "ai.nanobot.progress/completion"
+const CompletionProgressMetaKey = "ai.boeingbot.progress/completion"
 
 type Message struct {
 	ID      string           `json:"id,omitempty"`

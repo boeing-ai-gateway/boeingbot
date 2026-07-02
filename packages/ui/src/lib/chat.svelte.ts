@@ -104,7 +104,7 @@ export class ChatAPI {
 					arguments: opts?.payload || {},
 					...(opts?.async && {
 						_meta: {
-							"ai.nanobot.async": true,
+							"ai.boeingbot.async": true,
 							progressToken: opts?.progressToken,
 						},
 					}),
@@ -145,7 +145,7 @@ export class ChatAPI {
 		const client = this.#getClient();
 		const { initializeResult } = await client.getSessionDetails();
 		return (
-			initializeResult?.capabilities?.experimental?.["ai.nanobot"]?.session ??
+			initializeResult?.capabilities?.experimental?.["ai.boeingbot"]?.session ??
 			{}
 		);
 	}

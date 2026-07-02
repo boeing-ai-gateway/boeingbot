@@ -15,7 +15,7 @@
 			for (const item of (message.items ?? []).toReversed()) {
 				if (item.type === 'tool' && item.output && item.output?.content) {
 					for (const output of item.output.content.toReversed()) {
-						if (isUIResource(output) && output.resource._meta?.['ai.nanobot.meta/workspace']) {
+						if (isUIResource(output) && output.resource._meta?.['ai.boeingbot.meta/workspace']) {
 							return output satisfies ChatMessageItemResource;
 						}
 					}

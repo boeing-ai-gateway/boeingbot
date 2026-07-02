@@ -16,7 +16,7 @@ import (
 
 	"log/slog"
 
-	"github.com/obot-platform/nanobot/pkg/version"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/version"
 	"golang.org/x/oauth2"
 )
 
@@ -538,7 +538,7 @@ func wwwAuthenticateFromInitialize(ctx context.Context, httpClient *http.Client,
 	msg, err := NewMessageWithID("initialize", InitializeRequest{
 		ProtocolVersion: "2025-06-18",
 		ClientInfo: ClientInfo{
-			Name:    "Nanobot MCP OAuth Metadata Client",
+			Name:    "Boeingbot MCP OAuth Metadata Client",
 			Version: version.Get().String(),
 		},
 	})

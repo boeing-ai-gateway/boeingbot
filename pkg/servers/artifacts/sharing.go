@@ -38,7 +38,7 @@ func (s *Server) setArtifactSubjects(ctx context.Context, params setArtifactSubj
 		return nil, err
 	}
 
-	cfg, err := getObotConfig(ctx)
+	cfg, err := getBoeingConfig(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -142,7 +142,7 @@ func artifactSubjectsMessage(name string, version *int, subjects []artifactSubje
 	case len(subjects) == 0:
 		return fmt.Sprintf("Updated sharing for %s. It is now owner-only.", target)
 	case len(subjects) == 1 && subjects[0].Type == "selector" && subjects[0].ID == "*":
-		return fmt.Sprintf("Updated sharing for %s. It is now shared with all Obot users.", target)
+		return fmt.Sprintf("Updated sharing for %s. It is now shared with all Boeing users.", target)
 	default:
 		return fmt.Sprintf("Updated sharing for %s with %d subject(s).", target, len(subjects))
 	}

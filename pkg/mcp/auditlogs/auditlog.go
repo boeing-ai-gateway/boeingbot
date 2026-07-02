@@ -9,7 +9,7 @@ import (
 // MCPAuditLog represents an audit log entry for MCP API calls
 type MCPAuditLog struct {
 	// Metadata is additional information about this server that a user can provide for audit log tracking purposes.
-	// For example Obot uses this to track catalog information.
+	// For example Boeing uses this to track catalog information.
 	Metadata             map[string]string  `json:"metadata,omitempty"`
 	CreatedAt            time.Time          `json:"createdAt"`
 	Subject              string             `json:"subject"`

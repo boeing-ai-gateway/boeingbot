@@ -14,12 +14,12 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/obot-platform/nanobot/pkg/config/agents"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/config/agents"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
-const DefaultConfigPath = ".nanobot/"
+const DefaultConfigPath = ".boeingbot/"
 
 func Load(ctx context.Context, path string, includeDefaultAgents bool, profiles ...string) (cfg *types.Config, cwd string, err error) {
 	return LoadMany(ctx, []string{path}, includeDefaultAgents, profiles...)

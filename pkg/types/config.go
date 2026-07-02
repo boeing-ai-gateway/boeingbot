@@ -10,8 +10,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 	"gopkg.in/yaml.v3"
 )
 

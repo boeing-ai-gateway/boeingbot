@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 func TestToRequestOmitsSamplingControls(t *testing.T) {

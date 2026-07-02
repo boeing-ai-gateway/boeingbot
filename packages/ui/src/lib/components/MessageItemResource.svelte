@@ -9,7 +9,7 @@
 
 	let { item }: Props = $props();
 
-	let isError = $derived(item.resource.mimeType === 'application/vnd.nanobot.error+json');
+	let isError = $derived(item.resource.mimeType === 'application/vnd.boeingbot.error+json');
 	let modal = $state<HTMLDialogElement>();
 
 	function openModal() {

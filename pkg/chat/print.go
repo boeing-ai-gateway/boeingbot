@@ -8,7 +8,7 @@ import (
 	"io/fs"
 	"os"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 )
 
 func writeData(output io.Writer, result mcp.Content) error {

@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1
 
-ARG NANOBOT_AGENT_RUNTIME_IMAGE=ghcr.io/obot-platform/nanobot-agent-runtime:main
+ARG BOEINGBOT_AGENT_RUNTIME_IMAGE=ghcr.io/boeing-platform/boeingbot-agent-runtime:main
 
-FROM ${NANOBOT_AGENT_RUNTIME_IMAGE} AS runtime
+FROM ${BOEINGBOT_AGENT_RUNTIME_IMAGE} AS runtime
 
 FROM runtime AS release
 
 RUN mkdir -p /usr/local/libexec
-COPY nanobot /usr/local/libexec/nanobot
+COPY boeingbot /usr/local/libexec/boeingbot
 
 # Build stage
 FROM golang:1.26-alpine AS builder
@@ -25,9 +25,9 @@ RUN go mod download
 COPY . .
 
 # Build UI and binary
-RUN CI=true CGO_ENABLED=0 go generate ./... && go build -o nanobot .
+RUN CI=true CGO_ENABLED=0 go generate ./... && go build -o boeingbot .
 
 FROM runtime AS dev
 
 RUN mkdir -p /usr/local/libexec
-COPY --from=builder /build/nanobot /usr/local/libexec/nanobot
+COPY --from=builder /build/boeingbot /usr/local/libexec/boeingbot

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://nanobot.dev/schemas/skill.frontmatter.schema.json",
-  "title": "Nanobot Skill Front Matter (Agent Skills compatible)",
+  "$id": "https://boeingbot.dev/schemas/skill.frontmatter.schema.json",
+  "title": "Boeingbot Skill Front Matter (Agent Skills compatible)",
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "description"],
@@ -48,7 +48,7 @@
     },
 
     "tools": {
-      "description": "Nanobot extension: tools visible/available while executing this skill. If omitted, defaults to [\"inherit\"].",
+      "description": "Boeingbot extension: tools visible/available while executing this skill. If omitted, defaults to [\"inherit\"].",
       "type": "array",
       "items": {
         "oneOf": [
@@ -59,7 +59,7 @@
     },
 
     "tool_approvals": {
-      "description": "Nanobot extension: tool approval policy while executing this skill.",
+      "description": "Boeingbot extension: tool approval policy while executing this skill.",
       "type": "object",
       "additionalProperties": false,
       "required": ["default"],
@@ -80,7 +80,7 @@
     },
 
     "skills": {
-      "description": "Nanobot extension: skills visible/available while executing this skill. If omitted, defaults to [\"inherit\"].",
+      "description": "Boeingbot extension: skills visible/available while executing this skill. If omitted, defaults to [\"inherit\"].",
       "type": "array",
       "items": {
         "oneOf": [
@@ -91,14 +91,14 @@
     },
 
     "tasks": {
-      "description": "Nanobot extension: tasks visible/available while executing this skill (task IDs are directory paths under .nanobot/tasks).",
+      "description": "Boeingbot extension: tasks visible/available while executing this skill (task IDs are directory paths under .boeingbot/tasks).",
       "type": "array",
       "items": { "type": "string", "minLength": 1 },
       "default": ["inherit"]
     },
 
     "task_approvals": {
-      "description": "Nanobot extension: task approval policy while executing this skill.",
+      "description": "Boeingbot extension: task approval policy while executing this skill.",
       "type": "object",
       "additionalProperties": false,
       "required": ["default"],

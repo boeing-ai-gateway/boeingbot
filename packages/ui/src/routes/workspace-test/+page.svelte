@@ -349,7 +349,7 @@
 </script>
 
 <svelte:head>
-    <title>Workspace Test - Nanobot</title>
+    <title>Workspace Test - Boeingbot</title>
 </svelte:head>
 
 <div class="size-full flex">

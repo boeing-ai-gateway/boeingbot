@@ -18,8 +18,8 @@
 	let isLoading = $state(true);
 	let isSidebarCollapsed = $state(false);
 	let isMobileSidebarOpen = $state(false);
-	let currentTheme = $state('nanobotlight');
-	let currentLogoUrl = $state('/assets/nanobot.svg');
+	let currentTheme = $state('boeingbotlight');
+	let currentLogoUrl = $state('/assets/boeingbot.svg');
 	const root = resolve('/');
 	const newThread = resolve('/');
 	const notifications = new NotificationStore();
@@ -44,7 +44,7 @@
 			} else {
 				// Default to system preference
 				const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-				currentTheme = prefersDark ? 'nanobotdark' : 'nanobotlight';
+				currentTheme = prefersDark ? 'boeingbotdark' : 'boeingbotlight';
 			}
 			// Set theme on document
 			document.documentElement.setAttribute('data-theme', currentTheme);
@@ -58,7 +58,7 @@
 		if (currentTheme) {
 			requestAnimationFrame(() => {
 				const logoUrlAttribute = getComputedStyle(document.documentElement).getPropertyValue('--logo-url');
-				currentLogoUrl = logoUrlAttribute || '/assets/nanobot.svg';
+				currentLogoUrl = logoUrlAttribute || '/assets/boeingbot.svg';
 			});
 		}
 	})
@@ -106,7 +106,7 @@
 
 	function toggleTheme() {
 		if (browser) {
-			currentTheme = currentTheme === 'nanobotlight' ? 'nanobotdark' : 'nanobotlight';
+			currentTheme = currentTheme === 'boeingbotlight' ? 'boeingbotdark' : 'boeingbotlight';
 			document.documentElement.setAttribute('data-theme', currentTheme);
 			localStorage.setItem('theme', currentTheme);
 		}
@@ -134,7 +134,7 @@
 				class="flex h-15 items-center justify-between p-2 {!isSidebarCollapsed ? 'min-w-80' : ''}"
 			>
 				<a href={root} class="flex items-center gap-2 text-xl font-bold hover:opacity-80">
-					<img src={currentLogoUrl} alt="Nanobot" class="h-12" />
+					<img src={currentLogoUrl} alt="Boeingbot" class="h-12" />
 				</a>
 				<div class="flex items-center gap-1">
 					<a href={newThread} class="btn p-1 btn-ghost btn-sm" aria-label="New thread">
@@ -190,7 +190,7 @@
 					class="btn btn-circle border-base-300 bg-base-100 shadow-lg btn-sm"
 					aria-label="Toggle theme"
 				>
-					{#if currentTheme === 'nanobotlight'}
+					{#if currentTheme === 'boeingbotlight'}
 						<Moon class="h-4 w-4" />
 					{:else}
 						<Sun class="h-4 w-4" />
@@ -216,7 +216,7 @@
 		<div class="absolute top-0 left-0 z-10 hidden h-15 items-center bg-transparent p-2 lg:flex">
 			<div class="flex items-center gap-2">
 				<a href={root} class="flex items-center gap-2 text-xl font-bold hover:opacity-80">
-					<img src={currentLogoUrl} alt="Nanobot" class="h-12" />
+					<img src={currentLogoUrl} alt="Boeingbot" class="h-12" />
 				</a>
 				<a href={newThread} class="btn p-1 btn-ghost btn-sm" aria-label="New thread">
 					<SquarePen class="h-4 w-4" />

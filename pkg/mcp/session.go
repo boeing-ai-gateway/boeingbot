@@ -10,13 +10,13 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/mcp/auditlogs"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp/auditlogs"
 )
 
 var ErrNoResult = errors.New("no result in response")
 
-const HookMutationsMetaKey = "ai.nanobot.hooks/mutations"
+const HookMutationsMetaKey = "ai.boeingbot.hooks/mutations"
 
 type MessageHandler interface {
 	OnMessage(ctx context.Context, msg Message)

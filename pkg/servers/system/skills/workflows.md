@@ -12,7 +12,7 @@ Workflows are directories in `workflows/` that codify repeatable processes. Each
 There are two places workflows can exist:
 
 1. **Local workflows** — in the `workflows/` directory on the local filesystem. These are workflows the user has created or installed. List the `workflows/` directory to find these.
-2. **Shared/published workflows** — in the remote Obot registry. These are workflows other users have published (publicly or to the organization). Use `searchArtifacts` to find these.
+2. **Shared/published workflows** — in the remote Boeing registry. These are workflows other users have published (publicly or to the organization). Use `searchArtifacts` to find these.
 
 **When the user asks about "shared workflows", "public workflows", workflows from other users, or wants to discover/find/browse available workflows they haven't installed yet, ALWAYS use `searchArtifacts` to search the remote registry.** Do not just list the local `workflows/` directory — that only shows what is already installed locally.
 
@@ -205,7 +205,7 @@ Users may ask to run a workflow at any time — not just immediately after desig
 
 **IMPORTANT:** If the user asks you to *create* a workflow, do NOT auto-execute it after writing the file. Present it for review and offer to run it. But if the user asks you to *run* an existing workflow, go ahead — that's an explicit request.
 
-**IMPORTANT:** Installed workflows live on the local filesystem in the `workflows/` directory. When running a workflow, ALWAYS load it from `workflows/<name>/SKILL.md`. Do NOT use `searchArtifacts` to find workflows to run — that tool searches the remote Obot registry for published artifacts, not locally installed workflows.
+**IMPORTANT:** Installed workflows live on the local filesystem in the `workflows/` directory. When running a workflow, ALWAYS load it from `workflows/<name>/SKILL.md`. Do NOT use `searchArtifacts` to find workflows to run — that tool searches the remote Boeing registry for published artifacts, not locally installed workflows.
 
 When the user asks you to run a workflow:
 
@@ -273,7 +273,7 @@ Don't change things that worked fine or add complexity without a concrete proble
 
 ## Publishing & Sharing Workflows
 
-You can publish workflows to Obot's registry so other users can discover and install them.
+You can publish workflows to Boeing's registry so other users can discover and install them.
 
 ### Publishing
 
@@ -281,7 +281,7 @@ To publish a workflow, use the `publishArtifact` tool:
 
 1. Ensure the workflow exists in `workflows/<name>/` with a `SKILL.md` that has proper frontmatter (name, description). The workflow must pass format validation before publishing.
 2. Call `publishArtifact` with the workflow directory name. For example: `publishArtifact({ "workflowName": "code-review" })`.
-3. The tool bundles all files in the directory and uploads to Obot. The `SKILL.md` frontmatter is the source of truth for artifact metadata.
+3. The tool bundles all files in the directory and uploads to Boeing. The `SKILL.md` frontmatter is the source of truth for artifact metadata.
 4. The first publish creates version 1. Subsequent publishes of the same workflow create new versions (v2, v3, etc.).
 5. Version 1 starts owner-only unless its subjects are updated.
 6. Each later published version defaults to the previous version's sharing settings.
@@ -289,13 +289,13 @@ To publish a workflow, use the `publishArtifact` tool:
 8. Supported subjects are:
    - `{ "type": "user", "id": "<user-id>" }`
    - `{ "type": "group", "id": "<group-id>" }`
-   - `{ "type": "selector", "id": "*" }` for all Obot users
+   - `{ "type": "selector", "id": "*" }` for all Boeing users
 9. An empty `subjects` list makes that version owner-only again.
 10. To find valid user or group IDs before setting subjects, use `listSubjects({ "type": "user" | "group", "query": "..." })`. Leave `query` blank to list everything visible.
 
 ### Searching the Registry
 
-To find published or shared workflows from other users in the **remote Obot registry**, use `searchArtifacts`:
+To find published or shared workflows from other users in the **remote Boeing registry**, use `searchArtifacts`:
 - Search by keyword: `searchArtifacts({ "query": "code review", "artifactType": "workflow" })`
 - List all shared workflows: `searchArtifacts({ "artifactType": "workflow" })` (empty query returns all visible artifacts)
 - This is for discovering shared, public, or published workflows — not for finding workflows already on your local filesystem.

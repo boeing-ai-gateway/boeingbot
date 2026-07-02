@@ -11,17 +11,17 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/fileuri"
-	"github.com/obot-platform/nanobot/pkg/fswatch"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/fileuri"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/fswatch"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 	"log/slog"
 )
 
 var maxWatchDepth = 2
 
 func init() {
-	maxWatchDepthEnv := os.Getenv("NANOBOT_FILE_WATCH_MAX_DEPTH")
+	maxWatchDepthEnv := os.Getenv("BOEINGBOT_FILE_WATCH_MAX_DEPTH")
 	if maxWatchDepthEnv != "" {
 		if depth, err := strconv.Atoi(maxWatchDepthEnv); err == nil && depth > 0 {
 			maxWatchDepth = depth
@@ -43,13 +43,13 @@ var (
 		".jj":          {},
 		".vscode":      {},
 		".idea":        {},
-		".nanobot":     {},
+		".boeingbot":     {},
 		"sessions":     {},
 	}
 
 	excludedFiles = map[string]struct{}{
-		"nanobot.db":         {},
-		"nanobot.db-journal": {},
+		"boeingbot.db":         {},
+		"boeingbot.db-journal": {},
 		".DS_Store":          {},
 	}
 )

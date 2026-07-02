@@ -9,9 +9,9 @@ import (
 
 	"log/slog"
 
-	"github.com/obot-platform/nanobot/pkg/reverseproxy"
-	"github.com/obot-platform/nanobot/pkg/supervise"
-	"github.com/obot-platform/nanobot/pkg/version"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/reverseproxy"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/supervise"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/version"
 )
 
 func startReversePort(ctx context.Context, targetContainerName string, port int, cancel func()) error {

@@ -5,20 +5,20 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/config"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/config"
 )
 
-func TestNanobotConfigPathsDefault(t *testing.T) {
-	n := &Nanobot{}
+func TestBoeingbotConfigPathsDefault(t *testing.T) {
+	n := &Boeingbot{}
 
 	paths := n.ConfigPaths()
 	if len(paths) != 1 || paths[0] != config.DefaultConfigPath {
-		t.Fatalf("expected default config path [.nanobot/], got %v", paths)
+		t.Fatalf("expected default config path [.boeingbot/], got %v", paths)
 	}
 }
 
 func TestRuntimeConfigDirDefaultsWhenNoPathsExist(t *testing.T) {
-	configDir := runtimeConfigDir([]string{"./missing", "https://example.com/nanobot.yaml"})
+	configDir := runtimeConfigDir([]string{"./missing", "https://example.com/boeingbot.yaml"})
 	if configDir != config.DefaultConfigPath {
 		t.Fatalf("expected default config dir %q, got %q", config.DefaultConfigPath, configDir)
 	}
@@ -35,7 +35,7 @@ func TestRuntimeConfigDirKeepsDefaultForExistingDirectory(t *testing.T) {
 
 func TestRuntimeConfigDirReturnsFileParentDirectory(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "nanobot.yaml")
+	path := filepath.Join(dir, "boeingbot.yaml")
 	if err := os.WriteFile(path, []byte("agents: {}\n"), 0o644); err != nil {
 		t.Fatalf("failed to write config file: %v", err)
 	}

@@ -12,11 +12,11 @@ import (
 
 	"log/slog"
 
-	"github.com/obot-platform/nanobot/pkg/fileuri"
-	"github.com/obot-platform/nanobot/pkg/fswatch"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/skillformat"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/fileuri"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/fswatch"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/skillformat"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 const sessionsDir = "sessions"
@@ -259,7 +259,7 @@ func sessionFileFilter(relPath string, info os.FileInfo) bool {
 	excludedDirs := map[string]struct{}{
 		"node_modules": {},
 		".git":         {},
-		".nanobot":     {},
+		".boeingbot":     {},
 	}
 	excludedFiles := map[string]struct{}{
 		".DS_Store": {},

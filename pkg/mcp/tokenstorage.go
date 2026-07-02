@@ -21,7 +21,7 @@ type TokenStorage interface {
 }
 
 func NewDefaultLocalStorage() TokenStorage {
-	return NewLocalTokenStorage(xdg.DataHome + "/nanobot")
+	return NewLocalTokenStorage(xdg.DataHome + "/boeingbot")
 }
 
 func NewLocalTokenStorage(dir string) TokenStorage {

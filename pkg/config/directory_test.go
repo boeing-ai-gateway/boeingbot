@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 func TestLoadFromDirectory_Simple(t *testing.T) {
@@ -253,7 +253,7 @@ func TestLoadFromDirectory_WithBaseYAML_InvalidConfigType_Error(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected error for wrong type in baseYAML")
 	}
-	if !strings.Contains(err.Error(), "error parsing nanobot.yaml") {
+	if !strings.Contains(err.Error(), "error parsing boeingbot.yaml") {
 		t.Errorf("expected JSONCoerce error, got: %v", err)
 	}
 }
@@ -972,9 +972,9 @@ func TestLoadFromDirectory_YAMLAndMarkdown(t *testing.T) {
 }
 
 func TestLoadFromDirectory_YAMLBaseWithBaseYAMLParam(t *testing.T) {
-	yamlData, err := os.ReadFile("testdata/directory-yaml-and-markdown/nanobot.yaml")
+	yamlData, err := os.ReadFile("testdata/directory-yaml-and-markdown/boeingbot.yaml")
 	if err != nil {
-		t.Fatalf("error reading nanobot.yaml: %v", err)
+		t.Fatalf("error reading boeingbot.yaml: %v", err)
 	}
 
 	data, err := loadFromDirectory("testdata/directory-yaml-and-markdown", yamlData)
@@ -997,9 +997,9 @@ func TestLoadFromDirectory_YAMLBaseWithBaseYAMLParam(t *testing.T) {
 }
 
 func TestLoadFromDirectory_MarkdownOverridesYAML(t *testing.T) {
-	yamlData, err := os.ReadFile("testdata/directory-markdown-overrides-yaml/nanobot.yaml")
+	yamlData, err := os.ReadFile("testdata/directory-markdown-overrides-yaml/boeingbot.yaml")
 	if err != nil {
-		t.Fatalf("error reading nanobot.yaml: %v", err)
+		t.Fatalf("error reading boeingbot.yaml: %v", err)
 	}
 
 	data, err := loadFromDirectory("testdata/directory-markdown-overrides-yaml", yamlData)
@@ -1027,14 +1027,14 @@ func TestLoadFromDirectory_MarkdownOverridesYAML(t *testing.T) {
 
 	// MCP server from YAML base should still be present
 	if _, ok := config.MCPServers["myserver"]; !ok {
-		t.Error("expected mcpServer 'myserver' from nanobot.yaml")
+		t.Error("expected mcpServer 'myserver' from boeingbot.yaml")
 	}
 }
 
 func TestLoadFromDirectory_LLMProvidersFromYAML(t *testing.T) {
-	yamlData, err := os.ReadFile("testdata/directory-llm-providers-from-yaml/nanobot.yaml")
+	yamlData, err := os.ReadFile("testdata/directory-llm-providers-from-yaml/boeingbot.yaml")
 	if err != nil {
-		t.Fatalf("error reading nanobot.yaml: %v", err)
+		t.Fatalf("error reading boeingbot.yaml: %v", err)
 	}
 
 	data, err := loadFromDirectory("testdata/directory-llm-providers-from-yaml", yamlData)
@@ -1047,10 +1047,10 @@ func TestLoadFromDirectory_LLMProvidersFromYAML(t *testing.T) {
 		t.Fatalf("error unmarshaling config: %v", err)
 	}
 
-	// LLM provider from nanobot.yaml should be preserved
+	// LLM provider from boeingbot.yaml should be preserved
 	provider, ok := config.LLMProviders["anthropic"]
 	if !ok {
-		t.Fatal("expected llmProvider 'anthropic' from nanobot.yaml")
+		t.Fatal("expected llmProvider 'anthropic' from boeingbot.yaml")
 	}
 	if provider.Dialect != "AnthropicMessages" {
 		t.Errorf("dialect: got %q, want %q", provider.Dialect, "AnthropicMessages")
@@ -1070,9 +1070,9 @@ func TestLoadFromDirectory_LLMProvidersFromYAML(t *testing.T) {
 }
 
 func TestLoadFromDirectory_Merge(t *testing.T) {
-	yamlData, err := os.ReadFile("testdata/directory-merge/nanobot.yaml")
+	yamlData, err := os.ReadFile("testdata/directory-merge/boeingbot.yaml")
 	if err != nil {
-		t.Fatalf("error reading nanobot.yaml: %v", err)
+		t.Fatalf("error reading boeingbot.yaml: %v", err)
 	}
 
 	data, err := loadFromDirectory("testdata/directory-merge", yamlData)
@@ -1111,9 +1111,9 @@ func TestLoadFromDirectory_Merge(t *testing.T) {
 		t.Errorf("yamlonly name: got %q, want %q", yamlOnly.Name, "YAML Only Agent")
 	}
 
-	// nanobot.yaml mcpServers take precedence; deprecated mcp-servers.yaml is ignored
+	// boeingbot.yaml mcpServers take precedence; deprecated mcp-servers.yaml is ignored
 	if _, ok := config.MCPServers["yamlserver"]; !ok {
-		t.Error("expected 'yamlserver' from nanobot.yaml")
+		t.Error("expected 'yamlserver' from boeingbot.yaml")
 	}
 	if _, ok := config.MCPServers["mdserver"]; ok {
 		t.Error("expected 'mdserver' from deprecated mcp-servers.yaml to be ignored")

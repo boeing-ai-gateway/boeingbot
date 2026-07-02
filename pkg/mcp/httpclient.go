@@ -18,9 +18,9 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/log"
-	"github.com/obot-platform/nanobot/pkg/safehttp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/log"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/safehttp"
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
 	"golang.org/x/oauth2"
 )
@@ -30,7 +30,7 @@ const (
 
 	// Token type URNs for RFC 8693 Token Exchange
 	tokenTypeJWT    = "urn:ietf:params:oauth:token-type:jwt"
-	tokenTypeAPIKey = "urn:obot:token-type:api-key"
+	tokenTypeAPIKey = "urn:boeing:token-type:api-key"
 )
 
 var defaultInstrumentedHTTPClient = instrumentHTTPClient(http.DefaultClient)

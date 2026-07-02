@@ -3,7 +3,7 @@ package mcp
 import (
 	"context"
 
-	"github.com/obot-platform/nanobot/pkg/mcp/auditlogs"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp/auditlogs"
 )
 
 var sessionKey = struct{}{}

@@ -1,9 +1,9 @@
 $schema: "https://json-schema.org/draft/2020-12/schema"
 
-title: Nanobot Configuration Schema
+title: Boeingbot Configuration Schema
 description: |
-  This schema defines the structure of a Nanobot configuration file which is typically
-  nanobot.yaml.
+  This schema defines the structure of a Boeingbot configuration file which is typically
+  boeingbot.yaml.
 
 definitions:
   NonZeroLengthString:
@@ -165,8 +165,8 @@ definitions:
           A description of the environment variable. This is used to help the user.
       - type: object
         description: |
-          A definition for an environment variable that can be set for the Nanobot process.
-          This is useful for configuring the environment in which the Nanobot runs.
+          A definition for an environment variable that can be set for the Boeingbot process.
+          This is useful for configuring the environment in which the Boeingbot runs.
         additionalProperties: false
         properties:
           default:
@@ -206,21 +206,21 @@ definitions:
   Publish:
     type: object
     description: |
-      Configuration for the published interface of the Nanobot.
+      Configuration for the published interface of the Boeingbot.
     additionalProperties: false
     properties:
       name:
         type: string
         description: |
-          The name of the Nanobot and the MCP Server that will be published.
+          The name of the Boeingbot and the MCP Server that will be published.
       version:
         type: string
         description: |
-          The version of the Nanobot and the MCP Server that will be published.
+          The version of the Boeingbot and the MCP Server that will be published.
       introduction:
         $ref: "#/definitions/DynamicInstruction"
         description: |
-          An introduction that will be displayed to the user when they run nanobot interactive chat.
+          An introduction that will be displayed to the user when they run boeingbot interactive chat.
       prompts:
         $ref: "#/definitions/StringOrStringList"
         description: |
@@ -229,12 +229,12 @@ definitions:
       mcpServers:
         $ref: "#/definitions/StringOrStringList"
         description: |
-          A list of MCP Servers that this Nanobot will publish as this MCP server. All the tools, prompts,
+          A list of MCP Servers that this Boeingbot will publish as this MCP server. All the tools, prompts,
           resources, and resources templates will be published for each referenced MCP Server.
       tools:
         $ref: "#/definitions/StringOrStringList"
         description: |
-          A list of tools that this Nanobot will publish.
+          A list of tools that this Boeingbot will publish.
       instructions:
         type: string
         description: |
@@ -242,17 +242,17 @@ definitions:
       resources:
         $ref: "#/definitions/StringOrStringList"
         description: |
-          A list of resources that this Nanobot will publish.
+          A list of resources that this Boeingbot will publish.
       resourceTemplates:
         $ref: "#/definitions/StringOrStringList"
         description: |
-          A list of resource templates that this Nanobot will publish. Resource templates
+          A list of resource templates that this Boeingbot will publish. Resource templates
           are predefined configurations that can be used to create resources.
       entrypoint:
         $ref: "#/definitions/StringOrStringList"
         description: |
-          The entrypoint for the Nanobot. This is the tool, agent, or flow that
-          will be invoked when "nanobot run" is executed.
+          The entrypoint for the Boeingbot. This is the tool, agent, or flow that
+          will be invoked when "boeingbot run" is executed.
 
   ToolOverride:
     type: object
@@ -281,9 +281,9 @@ definitions:
   MCPServer:
     type: object
     description: |
-      Configuration for a MCP Server that can be used by the Nanobot. This is
+      Configuration for a MCP Server that can be used by the Boeingbot. This is
       typically used to define the tools, prompts, and other resources that
-      the Nanobot can use.
+      the Boeingbot can use.
     additionalProperties: false
     properties:
       name:
@@ -310,7 +310,7 @@ definitions:
         description: |
           The URL of the MCP Server. This is used to connect to the MCP Server
           and access its resources. If a command is specified also, this URL should refer to localhost
-          and should use a port from the port array so that Nanobot can randomly select a port to use.
+          and should use a port from the port array so that Boeingbot can randomly select a port to use.
       image:
         type: string
         description: |
@@ -325,7 +325,7 @@ definitions:
         description: |
           The working directory for the MCP Server. This is where the MCP Server will run
           and where it will look for files and resources. Set to ${CWD} to match the current working directory
-          of nanobot.
+          of boeingbot.
       ports:
         type: array
         items:
@@ -431,7 +431,7 @@ definitions:
   Agent:
     type: object
     description: |
-      Configuration for a single agent in the Nanobot system. An agent is primary
+      Configuration for a single agent in the Boeingbot system. An agent is primary
       defined by being backed by an LLM and that has tools to interact with.
     additionalProperties: false
     properties:
@@ -676,7 +676,7 @@ definitions:
   Prompt:
     type: object
     description: |
-      Configuration for a prompt that can be used by the Nanobot. A prompt is
+      Configuration for a prompt that can be used by the Boeingbot. A prompt is
       a template that can be used to generate instructions or other text for the LLM.
     additionalProperties: false
     properties:
@@ -698,7 +698,7 @@ definitions:
   Auth:
     type: object
     description: |
-      Configuration for the authentication of the Nanobot.
+      Configuration for the authentication of the Boeingbot.
     additionalProperties: false
     properties:
       remoteHeaders:
@@ -745,25 +745,25 @@ properties:
   auth:
     $ref: "#/definitions/Auth"
     description: |
-      Configuration for the authentication of the Nanobot.
+      Configuration for the authentication of the Boeingbot.
 
   publish:
     $ref: "#/definitions/Publish"
     description: |
-      Configuration for the published interface of the Nanobot. This defines
-      how the Nanobot can be invoked and what entrypoint to use.
+      Configuration for the published interface of the Boeingbot. This defines
+      how the Boeingbot can be invoked and what entrypoint to use.
   env:
     type: object
     description: |
-      A map of environment variables that will be set for the Nanobot process.
-      This is useful for configuring the environment in which the Nanobot runs.
+      A map of environment variables that will be set for the Boeingbot process.
+      This is useful for configuring the environment in which the Boeingbot runs.
     additionalProperties:
       $ref: "#/definitions/EnvVarDefinition"
   hooks:
     $ref: "#/definitions/StringSliceMap"
     description: |
-      A map of hooks that will be executed at various stages of the Nanobot lifecycle.
-      This is useful for customizing the behavior of the Nanobot at the global level.
+      A map of hooks that will be executed at various stages of the Boeingbot lifecycle.
+      This is useful for customizing the behavior of the Boeingbot at the global level.
   llmProviders:
     type: object
     description: |
@@ -819,16 +819,16 @@ properties:
     type: object
     description: |
       A map of MCP Server names to their configurations. MCP Servers provide
-      tools, prompts, and other resources that the Nanobot can use.
+      tools, prompts, and other resources that the Boeingbot can use.
     additionalProperties:
       $ref: "#/definitions/MCPServer"
   workspaceId:
     type: string
     description: |
-      The workspace ID associated with this Nanobot configuration. This can be used
+      The workspace ID associated with this Boeingbot configuration. This can be used
       to scope operations to a specific workspace or organization.
   workspaceBaseUri:
     type: string
     description: |
-      The base URI for the workspace associated with this Nanobot configuration.
+      The base URI for the workspace associated with this Boeingbot configuration.
       This can be used to construct workspace-specific URLs or API endpoints.

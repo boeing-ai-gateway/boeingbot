@@ -4,11 +4,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 )
 
-func TestObotMCPBashEnvVarsAddsAPIKeyWithoutMCPCLIRefresh(t *testing.T) {
-	server := NewServer("", ".nanobot")
+func TestBoeingMCPBashEnvVarsAddsAPIKeyWithoutMCPCLIRefresh(t *testing.T) {
+	server := NewServer("", ".boeingbot")
 	ctx := testContext(t)
 	session := mcp.SessionFromContext(ctx)
 	session.SetEnv(map[string]string{
@@ -16,9 +16,9 @@ func TestObotMCPBashEnvVarsAddsAPIKeyWithoutMCPCLIRefresh(t *testing.T) {
 		"MCP_SERVER_SEARCH_URL": "https://search.example.com/mcp",
 	})
 
-	env, err := server.obotMCPBashEnvVars(ctx, "echo hi")
+	env, err := server.boeingMCPBashEnvVars(ctx, "echo hi")
 	if err != nil {
-		t.Fatalf("obotMCPBashEnvVars failed: %v", err)
+		t.Fatalf("boeingMCPBashEnvVars failed: %v", err)
 	}
 
 	joined := strings.Join(env, "\n")
@@ -30,8 +30,8 @@ func TestObotMCPBashEnvVarsAddsAPIKeyWithoutMCPCLIRefresh(t *testing.T) {
 	}
 }
 
-func TestObotMCPBashEnvVarsReturnsRefreshError(t *testing.T) {
-	server := NewServer("", ".nanobot")
+func TestBoeingMCPBashEnvVarsReturnsRefreshError(t *testing.T) {
+	server := NewServer("", ".boeingbot")
 	ctx := testContext(t)
 	session := mcp.SessionFromContext(ctx)
 	session.SetEnv(map[string]string{
@@ -39,13 +39,13 @@ func TestObotMCPBashEnvVarsReturnsRefreshError(t *testing.T) {
 		"MCP_SERVER_SEARCH_URL": "://bad",
 	})
 
-	_, err := server.obotMCPBashEnvVars(ctx, "mcp-cli info gmail")
+	_, err := server.boeingMCPBashEnvVars(ctx, "mcp-cli info gmail")
 	if err == nil {
 		t.Fatal("expected refresh error, got nil")
 	}
 }
 
-func TestObotMCPBashEnvVarsSkipsConfigWhenRefreshPrerequisitesAreMissing(t *testing.T) {
+func TestBoeingMCPBashEnvVarsSkipsConfigWhenRefreshPrerequisitesAreMissing(t *testing.T) {
 	tests := []struct {
 		name string
 		env  map[string]string
@@ -66,14 +66,14 @@ func TestObotMCPBashEnvVarsSkipsConfigWhenRefreshPrerequisitesAreMissing(t *test
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			server := NewServer("", ".nanobot")
+			server := NewServer("", ".boeingbot")
 			ctx := testContext(t)
 			session := mcp.SessionFromContext(ctx)
 			session.SetEnv(tt.env)
 
-			env, err := server.obotMCPBashEnvVars(ctx, "mcp-cli info gmail")
+			env, err := server.boeingMCPBashEnvVars(ctx, "mcp-cli info gmail")
 			if err != nil {
-				t.Fatalf("obotMCPBashEnvVars failed: %v", err)
+				t.Fatalf("boeingMCPBashEnvVars failed: %v", err)
 			}
 
 			joined := strings.Join(env, "\n")

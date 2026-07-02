@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Nanobot is a standalone MCP (Model Context Protocol) host that enables building agents with MCP and MCP-UI. Unlike built-in MCP hosts in applications like VSCode, Claude, or ChatGPT, Nanobot is designed to be an open-source, deployable solution that combines MCP servers with LLMs to create agent experiences through various interfaces (chat, voice, SMS, etc.). The project is written in Go (backend) and Svelte 5 + TypeScript (frontend UI).
+Boeingbot is a standalone MCP (Model Context Protocol) host that enables building agents with MCP and MCP-UI. Unlike built-in MCP hosts in applications like VSCode, Claude, or ChatGPT, Boeingbot is designed to be an open-source, deployable solution that combines MCP servers with LLMs to create agent experiences through various interfaces (chat, voice, SMS, etc.). The project is written in Go (backend) and Svelte 5 + TypeScript (frontend UI).
 
 **Technology Stack:**
 - Backend: Go 1.26.0 with GORM (SQLite, MySQL, PostgreSQL), goja (JavaScript runtime for hooks)
@@ -16,11 +16,11 @@ Nanobot is a standalone MCP (Model Context Protocol) host that enables building 
 ### Backend (Go)
 
 ```bash
-# Build the nanobot binary (automatically builds UI via go generate)
+# Build the boeingbot binary (automatically builds UI via go generate)
 make
 
-# Run nanobot with a configuration file
-./bin/nanobot run ./nanobot.yaml
+# Run boeingbot with a configuration file
+./bin/boeingbot run ./boeingbot.yaml
 
 # Run Go tests
 go test ./...
@@ -62,12 +62,12 @@ pnpm run check
 
 ### Development Workflow for UI
 
-When working on the UI, Nanobot automatically forwards requests to the development server:
+When working on the UI, Boeingbot automatically forwards requests to the development server:
 
 1. Remove old build: `rm -rf ./ui/dist`
 2. Rebuild backend: `make`
 3. Start UI dev server: `cd ui && pnpm run dev`
-4. The UI runs on port 5173, while Nanobot backend runs on port 8080 and proxies UI requests
+4. The UI runs on port 5173, while Boeingbot backend runs on port 8080 and proxies UI requests
 
 ## Architecture Overview
 
@@ -92,7 +92,7 @@ When working on the UI, Nanobot automatically forwards requests to the developme
 
 - **Server Layer (`pkg/server/`)** - HTTP server handling MCP protocol over HTTP. Routes requests for initialize, tools/list, tools/call, prompts/*, resources/*, etc. Manages session creation and request routing.
 
-- **Built-in MCP Servers (`pkg/servers/`)** - Nanobot includes several built-in MCP servers:
+- **Built-in MCP Servers (`pkg/servers/`)** - Boeingbot includes several built-in MCP servers:
   - `agent/` - Exposes individual agents as MCP servers with chat capabilities
   - `capabilities/` - Session initialization and capability management (workspace setup)
   - `meta/` - Metadata and introspection tools (list_chats, update_chat, list_agents)
@@ -139,7 +139,7 @@ Configuration is YAML-based. Key top-level sections:
 - `agents` - Define agents with their models, tools, instructions, and behaviors
 - `mcp-servers` - MCP server configurations (command, URL, Docker image, etc.)
 - `prompts` - Template definitions
-- `publish` - Defines what to expose when Nanobot itself acts as an MCP server
+- `publish` - Defines what to expose when Boeingbot itself acts as an MCP server
 - `env` - Environment variable definitions with descriptions and defaults
 - `auth` - Authentication configuration (OAuth, remote headers)
 - `profiles` - Configuration profiles for different environments
@@ -174,7 +174,7 @@ mcpServers:
 
 **Main Entry Point:** `main.go` routes commands to `pkg/cmd`
 
-**Special `_exec` Mode:** Nanobot can act as a daemon wrapper for MCP server subprocesses. When invoked with `_exec` as the first argument, it handles stdio piping and process lifecycle management for MCP servers. This enables Nanobot to supervise and manage MCP server processes.
+**Special `_exec` Mode:** Boeingbot can act as a daemon wrapper for MCP server subprocesses. When invoked with `_exec` as the first argument, it handles stdio piping and process lifecycle management for MCP servers. This enables Boeingbot to supervise and manage MCP server processes.
 
 ## Testing
 
@@ -208,7 +208,7 @@ Go tests follow standard Go conventions:
 
 ## MCP Protocol Notes
 
-Nanobot supports both MCP standard and MCP-UI extensions:
+Boeingbot supports both MCP standard and MCP-UI extensions:
 - Standard MCP: tools, prompts, resources, sampling
 - MCP-UI: Elicitations (user input prompts), progress notifications, structured UI elements
 

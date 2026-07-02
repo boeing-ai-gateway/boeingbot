@@ -4,16 +4,16 @@ import (
 	"context"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/servers/obotmcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/boeingmcp"
 )
 
-const mcpCLIClientName = "MCP_CLIENT_NAME=Obot Agent mcp-cli"
+const mcpCLIClientName = "MCP_CLIENT_NAME=Boeing Agent mcp-cli"
 
-// obotMCPBashEnvVars returns Obot MCP-related environment variables for bash commands.
+// boeingMCPBashEnvVars returns Boeing MCP-related environment variables for bash commands.
 // When the command appears to invoke mcp-cli, it may also prepare or refresh the
 // agent-scoped mcp-cli config so MCP_CONFIG_PATH can be set correctly.
-func (s *Server) obotMCPBashEnvVars(ctx context.Context, command string) ([]string, error) {
+func (s *Server) boeingMCPBashEnvVars(ctx context.Context, command string) ([]string, error) {
 	session := mcp.SessionFromContext(ctx)
 	if session == nil {
 		return nil, nil
@@ -32,7 +32,7 @@ func (s *Server) obotMCPBashEnvVars(ctx context.Context, command string) ([]stri
 		return env, nil
 	}
 
-	configPath, err := obotmcp.PrepareMCPCLIConfig(ctx, s.configDir, false)
+	configPath, err := boeingmcp.PrepareMCPCLIConfig(ctx, s.configDir, false)
 	if err != nil {
 		return nil, err
 	}

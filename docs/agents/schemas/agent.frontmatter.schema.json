@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://nanobot.dev/schemas/agent.frontmatter.schema.json",
-  "title": "Nanobot Agent Front Matter",
+  "$id": "https://boeingbot.dev/schemas/agent.frontmatter.schema.json",
+  "title": "Boeingbot Agent Front Matter",
   "type": "object",
   "additionalProperties": false,
   "required": ["name"],
@@ -67,7 +67,7 @@
     },
 
     "tasks": {
-      "description": "Tasks visible/available to the agent (task IDs are directory paths under .nanobot/tasks).",
+      "description": "Tasks visible/available to the agent (task IDs are directory paths under .boeingbot/tasks).",
       "type": "array",
       "items": { "type": "string", "minLength": 1 },
       "default": ["inherit"]

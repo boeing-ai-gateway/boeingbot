@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/servers/system/skills"
-	"github.com/obot-platform/nanobot/pkg/skillformat"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/system/skills"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/skillformat"
 	"gopkg.in/yaml.v3"
 )
 

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/skillformat"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/skillformat"
 )
 
 // testdataDir returns the absolute path to the testdata directory

@@ -6,14 +6,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
-	"github.com/obot-platform/nanobot/pkg/uuid"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/uuid"
 )
 
 const (
 	compactionThreshold      = 0.835
-	compactionSummaryMetaKey = "ai.nanobot.meta/compaction-summary"
+	compactionSummaryMetaKey = "ai.boeingbot.meta/compaction-summary"
 	defaultContextWindow     = 200_000
 )
 

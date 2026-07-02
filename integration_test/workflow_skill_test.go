@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/agents"
-	"github.com/obot-platform/nanobot/pkg/llm"
-	"github.com/obot-platform/nanobot/pkg/llm/anthropic"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/agents"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/llm"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/llm/anthropic"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 // setupWorkflowListing creates a recorder that mocks the glob tool with a pair of

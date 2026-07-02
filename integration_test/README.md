@@ -13,9 +13,9 @@ ANTHROPIC_API_KEY=... go test -tags integration ./integration_test/ -runs 5
 
 ## Agent Configuration
 
-The harness loads the builtin `nanobot` agent via `config.Load(".nanobot/", true)`. If a `.nanobot/` directory exists in the working directory when the tests run, its config is merged in — allowing you to override the agent's instructions, add MCP servers, or adjust other settings without changing test code.
+The harness loads the builtin `boeingbot` agent via `config.Load(".boeingbot/", true)`. If a `.boeingbot/` directory exists in the working directory when the tests run, its config is merged in — allowing you to override the agent's instructions, add MCP servers, or adjust other settings without changing test code.
 
-If no `.nanobot/` directory exists, the tests run against the default builtin agent.
+If no `.boeingbot/` directory exists, the tests run against the default builtin agent.
 
 ## Adding a Test
 

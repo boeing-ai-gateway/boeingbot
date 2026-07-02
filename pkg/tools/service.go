@@ -15,15 +15,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/envvar"
-	"github.com/obot-platform/nanobot/pkg/expr"
-	"github.com/obot-platform/nanobot/pkg/fileuri"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/mcp/auditlogs"
-	"github.com/obot-platform/nanobot/pkg/sampling"
-	"github.com/obot-platform/nanobot/pkg/types"
-	"github.com/obot-platform/nanobot/pkg/uuid"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/envvar"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/expr"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/fileuri"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp/auditlogs"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/sampling"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/uuid"
 )
 
 type Service struct {
@@ -346,7 +346,7 @@ func (s *Service) newClient(ctx context.Context, name string, state *mcp.Session
 	if !ok {
 		_, ok = config.Agents[name]
 		if ok {
-			serverFactory, ok = s.serverFactories["nanobot.agent"]
+			serverFactory, ok = s.serverFactories["boeingbot.agent"]
 		}
 	}
 	if !ok {

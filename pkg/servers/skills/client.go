@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	obotconfig "github.com/obot-platform/nanobot/pkg/servers/obot"
+	boeingconfig "github.com/boeing-ai-gateway/boeingbot/pkg/servers/boeing"
 )
 
 const (
@@ -18,9 +18,9 @@ const (
 	maxSearchLimit     = 50
 )
 
-type obotClient struct {
+type boeingClient struct {
 	httpClient *http.Client
-	config     obotconfig.Config
+	config     boeingconfig.Config
 }
 
 type skillRecord struct {
@@ -41,19 +41,19 @@ type listSkillsResponse struct {
 	Items []skillRecord `json:"items"`
 }
 
-func newClient(ctx context.Context) (*obotClient, error) {
-	cfg, err := obotconfig.GetConfig(ctx)
+func newClient(ctx context.Context) (*boeingClient, error) {
+	cfg, err := boeingconfig.GetConfig(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("%w — nanobot skill tools require an Obot platform connection", err)
+		return nil, fmt.Errorf("%w — boeingbot skill tools require a Boeing platform connection", err)
 	}
 
-	return &obotClient{
+	return &boeingClient{
 		httpClient: http.DefaultClient,
 		config:     cfg,
 	}, nil
 }
 
-func (c *obotClient) SearchSkills(ctx context.Context, query, repoID string, limit int) ([]skillRecord, error) {
+func (c *boeingClient) SearchSkills(ctx context.Context, query, repoID string, limit int) ([]skillRecord, error) {
 	if limit <= 0 {
 		limit = defaultSearchLimit
 	}
@@ -83,7 +83,7 @@ func (c *obotClient) SearchSkills(ctx context.Context, query, repoID string, lim
 	return result.Items, nil
 }
 
-func (c *obotClient) GetSkill(ctx context.Context, skillID string) (*skillRecord, error) {
+func (c *boeingClient) GetSkill(ctx context.Context, skillID string) (*skillRecord, error) {
 	var result skillRecord
 	if err := c.doJSON(ctx, http.MethodGet, c.config.BaseURL+"/api/skills/"+url.PathEscape(skillID), nil, &result, "load skill detail"); err != nil {
 		return nil, err
@@ -91,12 +91,12 @@ func (c *obotClient) GetSkill(ctx context.Context, skillID string) (*skillRecord
 	return &result, nil
 }
 
-func (c *obotClient) DownloadSkill(ctx context.Context, skillID string) ([]byte, error) {
+func (c *boeingClient) DownloadSkill(ctx context.Context, skillID string) ([]byte, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.config.BaseURL+"/api/skills/"+url.PathEscape(skillID)+"/download", nil)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create skill download request: %w", err)
 	}
-	obotconfig.ApplyAuth(req, c.config)
+	boeingconfig.ApplyAuth(req, c.config)
 
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
@@ -119,12 +119,12 @@ func (c *obotClient) DownloadSkill(ctx context.Context, skillID string) ([]byte,
 	return data, nil
 }
 
-func (c *obotClient) doJSON(ctx context.Context, method, requestURL string, body io.Reader, out any, action string) error {
+func (c *boeingClient) doJSON(ctx context.Context, method, requestURL string, body io.Reader, out any, action string) error {
 	req, err := http.NewRequestWithContext(ctx, method, requestURL, body)
 	if err != nil {
 		return fmt.Errorf("failed to create request to %s: %w", action, err)
 	}
-	obotconfig.ApplyAuth(req, c.config)
+	boeingconfig.ApplyAuth(req, c.config)
 
 	resp, err := c.httpClient.Do(req)
 	if err != nil {

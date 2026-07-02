@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/tools"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/tools"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 const progressSessionKey = "progress"
@@ -199,11 +199,11 @@ func (c chatCall) Invoke(ctx context.Context, msg mcp.Message, payload mcp.CallT
 
 	async := msg.Meta()[types.AsyncMetaKey]
 	if (async == "true" || async == true) && msg.ProgressToken() != nil {
-		nctx := types.NanobotContext(ctx)
+		nctx := types.BoeingbotContext(ctx)
 		session := mcp.SessionFromContext(ctx)
 
 		ctx := mcp.WithRequestID(session.Context(), mcp.RequestIDFromContext(ctx))
-		mcp.SessionFromContext(ctx).Go(types.WithNanobotContext(ctx, nctx), msg, func(ctx context.Context, m mcp.Message) {
+		mcp.SessionFromContext(ctx).Go(types.WithBoeingbotContext(ctx, nctx), msg, func(ctx context.Context, m mcp.Message) {
 			_, _ = c.chatInvoke(ctx, m, payload)
 		})
 		return &mcp.CallToolResult{
@@ -301,5 +301,5 @@ type progressPayload struct {
 }
 
 type progressPayloadMeta struct {
-	Progress *types.CompletionProgress `json:"ai.nanobot.progress/completion"`
+	Progress *types.CompletionProgress `json:"ai.boeingbot.progress/completion"`
 }

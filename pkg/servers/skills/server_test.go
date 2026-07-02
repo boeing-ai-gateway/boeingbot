@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/skillformat"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/skillformat"
 )
 
 func testContext(t *testing.T, env map[string]string) context.Context {
@@ -85,7 +85,7 @@ func TestInstallSkill(t *testing.T) {
 	configDir := t.TempDir()
 
 	s := NewServer(configDir)
-	ctx := testContext(t, map[string]string{"OBOT_URL": server.URL})
+	ctx := testContext(t, map[string]string{"BOEING_URL": server.URL})
 	result, err := s.installSkill(ctx, installSkillParams{SkillID: "sk1"})
 	if err != nil {
 		t.Fatalf("installSkill() failed: %v", err)
@@ -133,7 +133,7 @@ func TestInstallSkillRejectsInvalidArchive(t *testing.T) {
 	configDir := t.TempDir()
 
 	s := NewServer(configDir)
-	ctx := testContext(t, map[string]string{"OBOT_URL": server.URL})
+	ctx := testContext(t, map[string]string{"BOEING_URL": server.URL})
 	_, err = s.installSkill(ctx, installSkillParams{SkillID: "sk1"})
 	if err == nil {
 		t.Fatal("expected installSkill() to fail")
@@ -177,7 +177,7 @@ func TestInstallSkillOverwriteCanceled(t *testing.T) {
 		return false, nil
 	}
 
-	ctx := testContext(t, map[string]string{"OBOT_URL": server.URL})
+	ctx := testContext(t, map[string]string{"BOEING_URL": server.URL})
 	result, err := s.installSkill(ctx, installSkillParams{SkillID: "sk1"})
 	if err != nil {
 		t.Fatalf("installSkill() failed: %v", err)

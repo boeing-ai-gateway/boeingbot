@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
-	"github.com/obot-platform/nanobot/pkg/uuid"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/uuid"
 )
 
 var ErrNoMatchingModel = fmt.Errorf("no matching model found")

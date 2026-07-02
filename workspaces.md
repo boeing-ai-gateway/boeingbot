@@ -10,9 +10,9 @@ docker build -t sandbox-test .
 pnpm i
 pnpm run dev
 ```
-3. Run nanobot with workspaces yaml
+3. Run boeingbot with workspaces yaml
 ```shell
 make
-./bin/nanobot run ./workspaces.yaml
+./bin/boeingbot run ./workspaces.yaml
 ```
 4. Open http://localhost:8080/workspace-test

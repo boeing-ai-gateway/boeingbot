@@ -1,4 +1,4 @@
-package obotmcp
+package boeingmcp
 
 import (
 	"errors"
@@ -26,21 +26,21 @@ func TestPrepareMCPCLIConfigWritesAgentScopedConfig(t *testing.T) {
 			ID:         "gmail-1",
 			Name:       "Gmail",
 			Alias:      "gmail",
-			ConnectURL: "https://obot.example.com/mcp-connect/gmail-1",
+			ConnectURL: "https://boeing.example.com/mcp-connect/gmail-1",
 		},
 		{
 			ID:         "shared-1",
 			Name:       "Shared Server",
-			ConnectURL: "https://obot.example.com/mcp-connect/shared-1",
+			ConnectURL: "https://boeing.example.com/mcp-connect/shared-1",
 		},
 	}}
 
-	path, err := prepareMCPCLIConfig(ctx, ".nanobot", false, lister)
+	path, err := prepareMCPCLIConfig(ctx, ".boeingbot", false, lister)
 	if err != nil {
 		t.Fatalf("PrepareMCPCLIConfig failed: %v", err)
 	}
 
-	expectedSuffix := filepath.Join(".nanobot", "mcp-cli", "config.json")
+	expectedSuffix := filepath.Join(".boeingbot", "mcp-cli", "config.json")
 	if !strings.HasSuffix(path, expectedSuffix) {
 		t.Fatalf("config path = %q, want suffix %q", path, expectedSuffix)
 	}
@@ -54,8 +54,8 @@ func TestPrepareMCPCLIConfigWritesAgentScopedConfig(t *testing.T) {
 	for _, expected := range []string{
 		`"gmail"`,
 		`"shared-server"`,
-		`"https://obot.example.com/mcp-connect/gmail-1"`,
-		`"https://obot.example.com/mcp-connect/shared-1"`,
+		`"https://boeing.example.com/mcp-connect/gmail-1"`,
+		`"https://boeing.example.com/mcp-connect/shared-1"`,
 		`"Authorization": "Bearer ${MCP_API_KEY}"`,
 	} {
 		if !strings.Contains(content, expected) {
@@ -80,10 +80,10 @@ func TestPrepareMCPCLIConfigReturnsRefreshFailureEvenWithCachedFile(t *testing.T
 	lister := fakeConnectedServerLister{servers: []ConnectedServer{{
 		ID:         "gmail-1",
 		Name:       "Gmail",
-		ConnectURL: "https://obot.example.com/mcp-connect/gmail-1",
+		ConnectURL: "https://boeing.example.com/mcp-connect/gmail-1",
 	}}}
 
-	path, err := prepareMCPCLIConfig(ctx, ".nanobot", false, lister)
+	path, err := prepareMCPCLIConfig(ctx, ".boeingbot", false, lister)
 	if err != nil {
 		t.Fatalf("initial PrepareMCPCLIConfig failed: %v", err)
 	}
@@ -93,7 +93,7 @@ func TestPrepareMCPCLIConfigReturnsRefreshFailureEvenWithCachedFile(t *testing.T
 		t.Fatalf("failed to read initial config: %v", err)
 	}
 
-	path2, err := prepareMCPCLIConfig(ctx, ".nanobot", false, fakeConnectedServerLister{err: errors.New("search server unavailable")})
+	path2, err := prepareMCPCLIConfig(ctx, ".boeingbot", false, fakeConnectedServerLister{err: errors.New("search server unavailable")})
 	if err == nil {
 		t.Fatal("expected refresh error, got nil")
 	}

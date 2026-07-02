@@ -12,7 +12,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/obot-platform/nanobot/pkg/log"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/log"
 )
 
 type waiter struct {

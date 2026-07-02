@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"net/url"
 
-	obotconfig "github.com/obot-platform/nanobot/pkg/servers/obot"
+	boeingconfig "github.com/boeing-ai-gateway/boeingbot/pkg/servers/boeing"
 )
 
 type searchArtifactsParams struct {
@@ -31,7 +31,7 @@ type searchResultItem struct {
 }
 
 func (s *Server) searchArtifacts(ctx context.Context, params searchArtifactsParams) (*searchResult, error) {
-	cfg, err := getObotConfig(ctx)
+	cfg, err := getBoeingConfig(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -54,7 +54,7 @@ func (s *Server) searchArtifacts(ctx context.Context, params searchArtifactsPara
 	if err != nil {
 		return nil, fmt.Errorf("failed to create request: %w", err)
 	}
-	obotconfig.ApplyAuth(req, obotconfig.Config{AuthHeader: cfg.authHeader})
+	boeingconfig.ApplyAuth(req, boeingconfig.Config{AuthHeader: cfg.authHeader})
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {

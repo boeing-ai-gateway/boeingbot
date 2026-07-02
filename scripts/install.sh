@@ -2,7 +2,7 @@
 set -e
 set -o noglob
 
-GITHUB_URL=https://github.com/obot-platform/nanobot/releases
+GITHUB_URL=https://github.com/boeing-ai-gateway/boeingbot/releases
 DOWNLOADER=
 SHA=
 ARCH=
@@ -32,12 +32,12 @@ setup_env() {
   fi
 
   # --- use binary install directory if defined or create default ---
-  if [ -n "${INSTALL_NANOBOT_BIN_DIR}" ]; then
-    BIN_DIR=${INSTALL_NANOBOT_BIN_DIR}
+  if [ -n "${INSTALL_BOEINGBOT_BIN_DIR}" ]; then
+    BIN_DIR=${INSTALL_BOEINGBOT_BIN_DIR}
   else
     # --- use /usr/local/bin if root can write to it, otherwise use /opt/bin if it exists
     BIN_DIR=/usr/local/bin
-    if ! $SUDO sh -c "touch ${BIN_DIR}/nanobot-ro-test && rm -rf ${BIN_DIR}/nanobot-ro-test"; then
+    if ! $SUDO sh -c "touch ${BIN_DIR}/boeingbot-ro-test && rm -rf ${BIN_DIR}/boeingbot-ro-test"; then
       if [ -d /opt/bin ]; then
         BIN_DIR=/opt/bin
       fi
@@ -123,9 +123,9 @@ get_sha() {
 
 # --- create temporary directory and cleanup when done ---
 setup_tmp() {
-  TMP_DIR=$(mktemp -d -t nanobot-install.XXXXXXXXXX)
-  TMP_HASH=${TMP_DIR}/nanobot.hash
-  TMP_ARCHIVE=${TMP_DIR}/nanobot${EXT}
+  TMP_DIR=$(mktemp -d -t boeingbot-install.XXXXXXXXXX)
+  TMP_HASH=${TMP_DIR}/boeingbot.hash
+  TMP_ARCHIVE=${TMP_DIR}/boeingbot${EXT}
   cleanup() {
     code=$?
     set +e
@@ -136,22 +136,22 @@ setup_tmp() {
   trap cleanup INT EXIT
 }
 
-# --- get latest nanobot version ---
+# --- get latest boeingbot version ---
 get_release_version() {
   info "Finding latest release"
   case $DOWNLOADER in
   curl)
-    VERSION_NANOBOT=$(curl -w '%{url_effective}' -L -s -S 'https://github.com/obot-platform/nanobot/releases/latest/download' -o /dev/null | sed -e 's|.*/||')
+    VERSION_BOEINGBOT=$(curl -w '%{url_effective}' -L -s -S 'https://github.com/boeing-ai-gateway/boeingbot/releases/latest/download' -o /dev/null | sed -e 's|.*/||')
     ;;
   wget)
-    VERSION_NANOBOT=$(wget -SqO /dev/null 'https://github.com/obot-platform/nanobot/releases/latest/download' 2>&1 | grep -i Location | sed -e 's|.*/||')
+    VERSION_BOEINGBOT=$(wget -SqO /dev/null 'https://github.com/boeing-ai-gateway/boeingbot/releases/latest/download' 2>&1 | grep -i Location | sed -e 's|.*/||')
     ;;
   *)
     fatal "Incorrect downloader executable '$DOWNLOADER'"
     ;;
   esac
-  info "Using ${VERSION_NANOBOT} as release"
-  ARCHIVE_URL="${GITHUB_URL}/download/${VERSION_NANOBOT}/nanobot${SUFFIX}${EXT}"
+  info "Using ${VERSION_BOEINGBOT} as release"
+  ARCHIVE_URL="${GITHUB_URL}/download/${VERSION_BOEINGBOT}/boeingbot${SUFFIX}${EXT}"
   download ${TMP_ARCHIVE} ${ARCHIVE_URL}
 }
 
@@ -178,18 +178,18 @@ download() {
 # --- download hash from github url ---
 download_hash() {
 
-  HASH_URL=${GITHUB_URL}/download/${VERSION_NANOBOT}/nanobot_${VERSION_NANOBOT}_checksums.txt
+  HASH_URL=${GITHUB_URL}/download/${VERSION_BOEINGBOT}/boeingbot_${VERSION_BOEINGBOT}_checksums.txt
 
   info "Downloading hash ${HASH_URL}"
   download ${TMP_HASH} ${HASH_URL}
-  HASH_EXPECTED=$(grep " nanobot${SUFFIX}${EXT}" ${TMP_HASH})
+  HASH_EXPECTED=$(grep " boeingbot${SUFFIX}${EXT}" ${TMP_HASH})
   HASH_EXPECTED=${HASH_EXPECTED%%[[:blank:]]*}
 }
 
 # --- check hash against installed version ---
 installed_hash_matches() {
-  if [ -x ${BIN_DIR}/nanobot ]; then
-    HASH_INSTALLED=$(get_sha "${BIN_DIR}/nanobot")
+  if [ -x ${BIN_DIR}/boeingbot ]; then
+    HASH_INSTALLED=$(get_sha "${BIN_DIR}/boeingbot")
     HASH_INSTALLED=${HASH_INSTALLED%%[[:blank:]]*}
     if [ "${HASH_EXPECTED}" = "${HASH_INSTALLED}" ]; then
       return
@@ -200,7 +200,7 @@ installed_hash_matches() {
 
 # --- download archive from github url ---
 download_archive() {
-  ARCHIVE_URL="${GITHUB_URL}/download/${VERSION_NANOBOT}/nanobot${SUFFIX}${EXT}"
+  ARCHIVE_URL="${GITHUB_URL}/download/${VERSION_BOEINGBOT}/boeingbot${SUFFIX}${EXT}"
   info "Downloading archive ${ARCHIVE_URL}"
   download ${TMP_ARCHIVE} ${ARCHIVE_URL}
 }
@@ -222,18 +222,18 @@ expand_archive() {
     tar xzf ${TMP_ARCHIVE} -C ${TMP_DIR}
   fi
 
-  TMP_BIN=${TMP_DIR}/nanobot
+  TMP_BIN=${TMP_DIR}/boeingbot
 }
 
 # --- setup permissions and move binary to system directory ---
 setup_binary() {
   chmod 755 ${TMP_BIN}
-  info "Installing nanobot to ${BIN_DIR}/nanobot"
+  info "Installing boeingbot to ${BIN_DIR}/boeingbot"
   $SUDO chown root ${TMP_BIN}
-  $SUDO mv -f ${TMP_BIN} ${BIN_DIR}/nanobot
+  $SUDO mv -f ${TMP_BIN} ${BIN_DIR}/boeingbot
 }
 
-# --- download and verify nanobot ---
+# --- download and verify boeingbot ---
 download_and_verify() {
   setup_verify_arch
   verify_downloader curl || verify_downloader wget || fatal 'Can not find curl or wget for downloading files'
@@ -243,7 +243,7 @@ download_and_verify() {
   download_hash
 
   if installed_hash_matches; then
-    info 'Skipping binary downloaded, installed nanobot matches hash'
+    info 'Skipping binary downloaded, installed boeingbot matches hash'
     return
   fi
 

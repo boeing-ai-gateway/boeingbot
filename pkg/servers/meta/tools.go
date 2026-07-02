@@ -3,9 +3,9 @@ package meta
 import (
 	"context"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/session"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/session"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 func (s *Server) updateChat(ctx context.Context, data struct {

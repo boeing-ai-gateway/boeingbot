@@ -7,7 +7,7 @@ description: Automates browser interactions for web testing, form filling, scree
 
 The `browser-use` command provides fast, persistent browser automation. It maintains browser sessions across commands, enabling complex multi-step workflows.
 
-`browser-use` is already installed in the dedicated Nanobot agent image. Use the built-in CLI directly.
+`browser-use` is already installed in the dedicated Boeingbot agent image. Use the built-in CLI directly.
 
 When using this skill, default to `--browser chromium --headed` unless the user explicitly wants headless/background execution. Headed mode is the safer default because it keeps the browser visible in BrowserView and makes manual intervention possible.
 
@@ -52,12 +52,12 @@ The VNC server is automatically started and ready to use. You can view and inter
 The VNC server provides:
 - X virtual framebuffer (Xvfb) on display :99
 - VNC server on port 5900
-- an internal WebSocket proxy on port 6080, exposed only through Nanobot's `/browser` path
+- an internal WebSocket proxy on port 6080, exposed only through Boeingbot's `/browser` path
 - a borderless, maximized browser window sized for the BrowserView pane by default
 
 ### Accessing the Browser View
 
-The Nanobot UI includes a browser viewer component that embeds VNC access. The backend proxies only the WebSocket transport; the standalone noVNC `vnc.html` page is not exposed.
+The Boeingbot UI includes a browser viewer component that embeds VNC access. The backend proxies only the WebSocket transport; the standalone noVNC `vnc.html` page is not exposed.
 
 ### Using with browser-use
 
@@ -77,10 +77,10 @@ The `--headed` flag makes the browser visible on the VNC display (:99).
 
 **When a CAPTCHA is encountered:**
 
-1. **Detect the CAPTCHA** - Look for verification challenges, "I'm not a robot" checkboxes, or automation blocks
+1. **Detect the CAPTCHA** - Look for verification challenges, "I'm not a rboeing" checkboxes, or automation blocks
 2. **Inform the user immediately** - Tell them a CAPTCHA needs to be solved
 3. **Ensure VNC is running** - Verify the browser is running in `--headed` mode
-4. **Guide the user** - Tell them to open the BrowserView pane in the Nanobot UI
+4. **Guide the user** - Tell them to open the BrowserView pane in the Boeingbot UI
 5. **Wait for completion** - Pause automation until the user confirms they've solved the CAPTCHA
 6. **Continue** - Resume automation after manual intervention
 
@@ -93,7 +93,7 @@ browser-use state
 
 # STOP and inform user:
 # "I've encountered a CAPTCHA that needs human verification.
-#  Please open the BrowserView pane in the Nanobot UI
+#  Please open the BrowserView pane in the Boeingbot UI
 #  and solve the CAPTCHA. Let me know when you're done."
 
 # Wait for user confirmation, then continue:

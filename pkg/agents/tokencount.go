@@ -11,7 +11,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 	tiktoken "github.com/pkoukk/tiktoken-go"
 	"golang.org/x/image/webp"
 )

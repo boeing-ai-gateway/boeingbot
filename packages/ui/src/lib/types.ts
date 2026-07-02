@@ -314,9 +314,9 @@ export interface EnumSchema {
 	enumNames?: string[]; // Display names for enum values
 }
 
-export const MessageMimeType = 'application/vnd.nanobot.chat.message+json';
-export const HistoryMimeType = 'application/vnd.nanobot.chat.history+json';
-export const ToolResultMimeType = 'application/vnd.nanobot.tool.result+json';
+export const MessageMimeType = 'application/vnd.boeingbot.chat.message+json';
+export const HistoryMimeType = 'application/vnd.boeingbot.chat.history+json';
+export const ToolResultMimeType = 'application/vnd.boeingbot.tool.result+json';
 
 export interface UploadedFile {
 	id: string;
@@ -332,7 +332,7 @@ export interface UploadingFile {
 }
 
 // Workspace types
-export const SessionMimeType = 'application/vnd.nanobot.session+json';
+export const SessionMimeType = 'application/vnd.boeingbot.session+json';
 
 // Forward declaration for WorkspaceClient
 export type { SimpleClient } from './mcpclient';
@@ -384,7 +384,7 @@ export interface WorkspaceClient {
 export interface InitializationResult {
 	capabilities?: {
 		experimental?: {
-			'ai.nanobot'?: {
+			'ai.boeingbot'?: {
 				session?: {
 					ui?: boolean;
 					workspace?: {

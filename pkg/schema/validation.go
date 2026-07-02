@@ -3,7 +3,7 @@ package schema
 import (
 	"encoding/json"
 
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 // ValidateAndFixToolSchema validates and fixes tool input schemas to ensure they meet

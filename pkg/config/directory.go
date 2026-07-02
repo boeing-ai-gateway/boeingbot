@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 	"sigs.k8s.io/yaml"
 )
 
@@ -178,7 +178,7 @@ func loadAgentsFromMarkdown(config *types.Config, dirPath string) error {
 }
 
 // loadMCPServers loads MCP server definitions from mcp-servers.yaml or mcp-servers.json.
-// Deprecated: define mcpServers in nanobot.yaml instead.
+// Deprecated: define mcpServers in boeingbot.yaml instead.
 func loadMCPServers(config *types.Config, dirPath string) error {
 	yamlPath := filepath.Join(dirPath, "mcp-servers.yaml")
 	jsonPath := filepath.Join(dirPath, "mcp-servers.json")
@@ -199,9 +199,9 @@ func loadMCPServers(config *types.Config, dirPath string) error {
 		return nil
 	}
 
-	// Only apply deprecated file if nanobot.yaml did not already define mcpServers
+	// Only apply deprecated file if boeingbot.yaml did not already define mcpServers
 	if len(config.MCPServers) > 0 {
-		slog.Warn("mcp-servers.yaml/mcp-servers.json is deprecated and ignored when mcpServers is defined in nanobot.yaml", "dir", dirPath)
+		slog.Warn("mcp-servers.yaml/mcp-servers.json is deprecated and ignored when mcpServers is defined in boeingbot.yaml", "dir", dirPath)
 		return nil
 	}
 
@@ -210,7 +210,7 @@ func loadMCPServers(config *types.Config, dirPath string) error {
 		filePath = jsonPath
 	}
 
-	slog.Warn("mcp-servers.yaml/mcp-servers.json is deprecated; define mcpServers in nanobot.yaml instead", "path", filePath)
+	slog.Warn("mcp-servers.yaml/mcp-servers.json is deprecated; define mcpServers in boeingbot.yaml instead", "path", filePath)
 	data, err := os.ReadFile(filePath)
 	if err != nil {
 		return fmt.Errorf("error reading %s: %w", filePath, err)
@@ -234,14 +234,14 @@ func loadMCPServers(config *types.Config, dirPath string) error {
 }
 
 // loadFromDirectory builds a config from a directory of markdown agent files, optionally
-// merged with a base nanobot.yaml. Markdown agents take precedence over YAML-defined agents.
+// merged with a base boeingbot.yaml. Markdown agents take precedence over YAML-defined agents.
 func loadFromDirectory(dirPath string, baseYAML []byte) ([]byte, error) {
 	var config types.Config
 
-	// Parse nanobot.yaml as base config if provided
+	// Parse boeingbot.yaml as base config if provided
 	if len(baseYAML) > 0 {
 		if err := yaml.Unmarshal(baseYAML, &config); err != nil {
-			return nil, fmt.Errorf("error parsing nanobot.yaml in %s: %w", dirPath, err)
+			return nil, fmt.Errorf("error parsing boeingbot.yaml in %s: %w", dirPath, err)
 		}
 	}
 

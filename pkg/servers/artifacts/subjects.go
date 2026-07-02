@@ -30,7 +30,7 @@ type listSubjectItem struct {
 }
 
 func (s *Server) listSubjects(ctx context.Context, params listSubjectsParams) (*listSubjectsResult, error) {
-	cfg, err := getObotConfig(ctx)
+	cfg, err := getBoeingConfig(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -56,7 +56,7 @@ func (s *Server) listSubjects(ctx context.Context, params listSubjectsParams) (*
 	}
 }
 
-func listUserSubjects(ctx context.Context, cfg obotConfig, query string) ([]listSubjectItem, error) {
+func listUserSubjects(ctx context.Context, cfg boeingConfig, query string) ([]listSubjectItem, error) {
 	u, err := url.Parse(cfg.baseURL + "/api/users")
 	if err != nil {
 		return nil, fmt.Errorf("failed to build users URL: %w", err)
@@ -110,7 +110,7 @@ func listUserSubjects(ctx context.Context, cfg obotConfig, query string) ([]list
 	return items, nil
 }
 
-func listGroupSubjects(ctx context.Context, cfg obotConfig, query string) ([]listSubjectItem, error) {
+func listGroupSubjects(ctx context.Context, cfg boeingConfig, query string) ([]listSubjectItem, error) {
 	u, err := url.Parse(cfg.baseURL + "/api/groups")
 	if err != nil {
 		return nil, fmt.Errorf("failed to build groups URL: %w", err)

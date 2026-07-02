@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/obot-platform/nanobot/packages/ui"
+	"github.com/boeing-ai-gateway/boeingbot/packages/ui"
 )
 
 var browserProxy = newBrowserProxy()
@@ -28,27 +28,27 @@ func UISession(next http.Handler, sessionStore *Manager, apiHandler http.Handler
 			return
 		}
 
-		//nctx := types.NanobotContext(req.Context())
+		//nctx := types.BoeingbotContext(req.Context())
 		//user := nctx.User
-		//nanobotSessionID := getCookieID(req)
+		//boeingbotSessionID := getCookieID(req)
 
-		//if nanobotSessionID != "" {
-		//	session, err := sessionStore.DB.GetByIDByAccountID(req.Context(), nanobotSessionID, complete.First(user.ID, nanobotSessionID))
+		//if boeingbotSessionID != "" {
+		//	session, err := sessionStore.DB.GetByIDByAccountID(req.Context(), boeingbotSessionID, complete.First(user.ID, boeingbotSessionID))
 		//	if errors.Is(err, gorm.ErrRecordNotFound) {
-		//		nanobotSessionID = ""
+		//		boeingbotSessionID = ""
 		//	} else if err != nil {
 		//		http.Error(rw, "Failed to load session: "+err.Error(), http.StatusInternalServerError)
 		//		return
 		//	}
-		//	nanobotSessionID = session.SessionID
+		//	boeingbotSessionID = session.SessionID
 		//}
 
-		//if nanobotSessionID == "" {
-		//	nanobotSessionID = uuid.String()
+		//if boeingbotSessionID == "" {
+		//	boeingbotSessionID = uuid.String()
 		//	err := sessionStore.DB.Create(req.Context(), &Session{
 		//		Type:      "ui",
-		//		SessionID: nanobotSessionID,
-		//		AccountID: complete.First(user.ID, nanobotSessionID),
+		//		SessionID: boeingbotSessionID,
+		//		AccountID: complete.First(user.ID, boeingbotSessionID),
 		//		State: State{
 		//			InitializeResult: mcp.InitializeResult{},
 		//			InitializeRequest: mcp.InitializeRequest{
@@ -64,8 +64,8 @@ func UISession(next http.Handler, sessionStore *Manager, apiHandler http.Handler
 		//	}
 
 		//	cookie := http.Cookie{
-		//		Name:     "nanobot-session-id",
-		//		Value:    nanobotSessionID,
+		//		Name:     "boeingbot-session-id",
+		//		Value:    boeingbotSessionID,
 		//		Secure:   isSecureRequest(req),
 		//		Path:     "/",
 		//		HttpOnly: true,
@@ -77,13 +77,13 @@ func UISession(next http.Handler, sessionStore *Manager, apiHandler http.Handler
 		//}
 
 		//if user.ID == "" {
-		//	user.ID = nanobotSessionID
+		//	user.ID = boeingbotSessionID
 		//	nctx.User = user
-		//	req = req.WithContext(types.WithNanobotContext(req.Context(), nctx))
+		//	req = req.WithContext(types.WithBoeingbotContext(req.Context(), nctx))
 		//}
 		//
 		//if req.Header.Get("Mcp-Session-Id") == "" {
-		//	req.Header.Set("Mcp-Session-Id", nanobotSessionID)
+		//	req.Header.Set("Mcp-Session-Id", boeingbotSessionID)
 		//}
 
 		if strings.HasPrefix(req.URL.Path, "/mcp") {

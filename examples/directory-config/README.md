@@ -1,6 +1,6 @@
 # Directory-Based Configuration Example
 
-This directory demonstrates the directory-based configuration format for nanobot.
+This directory demonstrates the directory-based configuration format for boeingbot.
 
 ## Structure
 
@@ -58,7 +58,7 @@ myserver:
 Run this directory-based config with:
 
 ```bash
-nanobot run ./examples/directory-config/
+boeingbot run ./examples/directory-config/
 ```
 
 ## Entrypoint Behavior

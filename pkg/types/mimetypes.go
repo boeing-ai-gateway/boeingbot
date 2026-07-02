@@ -6,14 +6,14 @@ import (
 )
 
 const (
-	MessageMimeType     = "application/vnd.nanobot.chat.message+json"
-	HistoryMimeType     = "application/vnd.nanobot.chat.history+json"
-	ToolResultMimeType  = "application/vnd.nanobot.tool.result+json"
-	ErrorMimeType       = "application/vnd.nanobot.error+json"
-	AgentMimeType       = "application/vnd.nanobot.agent+json"
-	SessionMimeType     = "application/vnd.nanobot.session+json"
-	ElicitationMimeType = "application/vnd.nanobot.elicitation+json"
-	MetaNanobot         = "ai.nanobot"
+	MessageMimeType     = "application/vnd.boeingbot.chat.message+json"
+	HistoryMimeType     = "application/vnd.boeingbot.chat.history+json"
+	ToolResultMimeType  = "application/vnd.boeingbot.tool.result+json"
+	ErrorMimeType       = "application/vnd.boeingbot.error+json"
+	AgentMimeType       = "application/vnd.boeingbot.agent+json"
+	SessionMimeType     = "application/vnd.boeingbot.session+json"
+	ElicitationMimeType = "application/vnd.boeingbot.elicitation+json"
+	MetaBoeingbot         = "ai.boeingbot"
 
 	MessageURI     = "chat://message/%s"
 	HistoryURI     = "chat://history"

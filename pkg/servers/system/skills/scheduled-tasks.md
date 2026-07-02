@@ -5,7 +5,7 @@ description: Load this skill for ANY request that mentions scheduled tasks, recu
 
 # Scheduled Tasks
 
-Scheduled tasks are persistent task definitions managed through the `nanobot.tasks` tools. When a scheduled task fires, nanobot starts a new chat thread and runs the saved prompt there.
+Scheduled tasks are persistent task definitions managed through the `boeingbot.tasks` tools. When a scheduled task fires, boeingbot starts a new chat thread and runs the saved prompt there.
 
 ## When to Use Scheduled Tasks
 
@@ -20,13 +20,13 @@ If the user wants the work done right now and not again later, do it directly in
 
 Do not conflate scheduled tasks with workflows:
 - **Workflows** are reusable procedures stored under `workflows/`.
-- **Scheduled tasks** decide when nanobot should start a future chat thread.
+- **Scheduled tasks** decide when boeingbot should start a future chat thread.
 
 Use a workflow when the user wants a reusable multi-step procedure. Use a scheduled task when the user wants something to happen later or recur automatically.
 
 If the user wants a workflow to run on a schedule, keep them separate:
 1. Create or update the workflow first.
-2. Create a scheduled task whose prompt tells nanobot to run that workflow.
+2. Create a scheduled task whose prompt tells boeingbot to run that workflow.
 
 ## Managing Existing Tasks
 

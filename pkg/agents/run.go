@@ -11,14 +11,14 @@ import (
 
 	"log/slog"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/llm/progress"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/schema"
-	"github.com/obot-platform/nanobot/pkg/sessiondata"
-	"github.com/obot-platform/nanobot/pkg/tools"
-	"github.com/obot-platform/nanobot/pkg/types"
-	"github.com/obot-platform/nanobot/pkg/uuid"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/llm/progress"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/schema"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/sessiondata"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/tools"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/uuid"
 )
 
 type Agents struct {
@@ -493,7 +493,7 @@ func replaceLastUserMessage(req *types.CompletionRequest, replacement string) {
 		}
 		// Only replace user messages that contain text content, not tool_result
 		// messages (which also have role "user"). This matches the proxy behavior
-		// in obot which only evaluates policies against text user messages.
+		// in boeing which only evaluates policies against text user messages.
 		hasText := false
 		for _, item := range req.Input[i].Items {
 			if item.Content != nil {
@@ -528,9 +528,9 @@ func (a *Agents) configHook(ctx context.Context, baseConfig types.Config, agentN
 
 	agent := baseConfig.Agents[agentName]
 	if !slices.ContainsFunc(agent.Hooks, func(hook mcp.HookMapping) bool {
-		return hook.Name == "config" && slices.Contains(hook.Targets, mcp.HookTarget{Target: "nanobot.system/config"})
+		return hook.Name == "config" && slices.Contains(hook.Targets, mcp.HookTarget{Target: "boeingbot.system/config"})
 	}) {
-		agent.Hooks = append(agent.Hooks, mcp.HookMapping{Name: "config", Targets: []mcp.HookTarget{{Target: "nanobot.system/config"}}})
+		agent.Hooks = append(agent.Hooks, mcp.HookMapping{Name: "config", Targets: []mcp.HookTarget{{Target: "boeingbot.system/config"}}})
 	}
 	hookResult, err := mcp.InvokeHooks(ctx, a.registry, agent.Hooks, &types.AgentConfigHook{
 		Agent:     &agent.HookAgent,

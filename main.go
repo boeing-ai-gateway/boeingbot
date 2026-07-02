@@ -3,9 +3,9 @@ package main
 import (
 	"os"
 
-	"github.com/obot-platform/nanobot/pkg/cli"
-	"github.com/obot-platform/nanobot/pkg/cmd"
-	"github.com/obot-platform/nanobot/pkg/supervise"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/cli"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/cmd"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/supervise"
 )
 
 func main() {

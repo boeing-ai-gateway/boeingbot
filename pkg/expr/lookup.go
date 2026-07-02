@@ -7,7 +7,7 @@ import (
 
 func builtinEnv(envMap map[string]string, key string) (string, bool) {
 	switch key {
-	case "nanobot:time":
+	case "boeingbot:time":
 		now := time.Now()
 		if tz, ok := envMap["TZ"]; ok {
 			loc, err := time.LoadLocation(tz)

@@ -35,7 +35,7 @@
 	{#if chat.agent?.name}
 		<title>{chat.agent.name}</title>
 	{:else}
-		<title>Nanobot</title>
+		<title>Boeingbot</title>
 	{/if}
 </svelte:head>
 

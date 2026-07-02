@@ -7,8 +7,8 @@ import (
 
 var (
 	Tag       = "v0.0.0-dev"
-	BaseImage = "ghcr.io/obot-platform/nanobot:main"
-	Name      = "nanobot"
+	BaseImage = "ghcr.io/boeing-ai-gateway/boeingbot:main"
+	Name      = "boeingbot"
 )
 
 func Get() Version {

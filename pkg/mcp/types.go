@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/obot-platform/mcp-oauth-proxy/pkg/providers"
+	"github.com/boeing-ai-gateway/mcp-oauth-proxy/pkg/providers"
 )
 
 type User providers.UserInfo

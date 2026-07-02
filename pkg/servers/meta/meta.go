@@ -4,11 +4,11 @@ import (
 	"context"
 	"sync"
 
-	"github.com/obot-platform/nanobot/pkg/fswatch"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/sessiondata"
-	"github.com/obot-platform/nanobot/pkg/types"
-	"github.com/obot-platform/nanobot/pkg/version"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/fswatch"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/sessiondata"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/version"
 	"log/slog"
 )
 

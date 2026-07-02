@@ -7,16 +7,16 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/envvar"
-	"github.com/obot-platform/nanobot/pkg/llm/anthropic"
-	"github.com/obot-platform/nanobot/pkg/llm/bifrost"
-	"github.com/obot-platform/nanobot/pkg/llm/completions"
-	"github.com/obot-platform/nanobot/pkg/llm/progress"
-	"github.com/obot-platform/nanobot/pkg/llm/responses"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
-	"github.com/obot-platform/nanobot/pkg/uuid"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/envvar"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/llm/anthropic"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/llm/bifrost"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/llm/completions"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/llm/progress"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/llm/responses"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/uuid"
 )
 
 var _ types.Completer = (*Client)(nil)
@@ -198,10 +198,10 @@ func (c Client) dynamicConfig(ctx context.Context) Config {
 	}
 
 	// Override shared settings from env
-	if v := strings.TrimSpace(env["NANOBOT_DEFAULT_MODEL"]); v != "" {
+	if v := strings.TrimSpace(env["BOEINGBOT_DEFAULT_MODEL"]); v != "" {
 		cfg.DefaultModel = v
 	}
-	if v := strings.TrimSpace(env["NANOBOT_DEFAULT_MINI_MODEL"]); v != "" {
+	if v := strings.TrimSpace(env["BOEINGBOT_DEFAULT_MINI_MODEL"]); v != "" {
 		cfg.DefaultMiniModel = v
 	}
 

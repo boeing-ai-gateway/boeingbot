@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/session"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/session"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 func Handler(sessionManager *session.Manager, callBackAddress string) http.Handler {
@@ -65,7 +65,7 @@ func (s *server) setupContext(_ http.ResponseWriter, req *http.Request) (Context
 	}
 
 	if threadID != "" {
-		chatClient, err = mcp.NewClient(req.Context(), "nanobot.ui", currentServer, mcp.ClientOption{
+		chatClient, err = mcp.NewClient(req.Context(), "boeingbot.ui", currentServer, mcp.ClientOption{
 			SessionState: &mcp.SessionState{
 				ID: threadID,
 				InitializeResult: mcp.InitializeResult{

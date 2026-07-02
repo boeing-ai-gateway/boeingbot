@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-NANOBOT_HOME=/home/nanobot
-BOOTSTRAP_PATH="${NANOBOT_HOME}/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-RUNTIME_PATH="${NANOBOT_HOME}/.local/bin:/usr/local/libexec:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+BOEINGBOT_HOME=/home/boeingbot
+BOOTSTRAP_PATH="${BOEINGBOT_HOME}/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+RUNTIME_PATH="${BOEINGBOT_HOME}/.local/bin:/usr/local/libexec:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 DISPLAY_NUM=99
 VNC_PORT=5900
 WEBSOCKET_PORT=6080
@@ -21,14 +21,14 @@ should_start_browser_stack() {
 }
 
 prepare_runtime_dirs() {
-	mkdir -p /data "${NANOBOT_HOME}/.nanobot/state" "${NANOBOT_HOME}/sessions"
+	mkdir -p /data "${BOEINGBOT_HOME}/.boeingbot/state" "${BOEINGBOT_HOME}/sessions"
 	mkdir -p /tmp/.X11-unix
 	chmod 1777 /tmp/.X11-unix
-	chown -R nanobot:nanobot /data "${NANOBOT_HOME}"
+	chown -R boeingbot:boeingbot /data "${BOEINGBOT_HOME}"
 }
 
 configure_fluxbox() {
-	local fluxbox_dir="${HOME}/.nanobot/fluxbox"
+	local fluxbox_dir="${HOME}/.boeingbot/fluxbox"
 	mkdir -p "${fluxbox_dir}"
 
 	cat > "${fluxbox_dir}/init" <<'EOF'
@@ -54,8 +54,8 @@ EOF
 }
 
 start_browser_stack() {
-	local app_port="${NANOBOT_RUN_LISTEN_ADDRESS##*:}"
-	if [ -z "${app_port}" ] || [ "${app_port}" = "${NANOBOT_RUN_LISTEN_ADDRESS}" ]; then
+	local app_port="${BOEINGBOT_RUN_LISTEN_ADDRESS##*:}"
+	if [ -z "${app_port}" ] || [ "${app_port}" = "${BOEINGBOT_RUN_LISTEN_ADDRESS}" ]; then
 		app_port=8080
 	fi
 
@@ -69,7 +69,7 @@ start_browser_stack() {
 	configure_fluxbox
 
 	echo "Starting window manager (fluxbox)..."
-	fluxbox -no-toolbar -rc "${HOME}/.nanobot/fluxbox/init" &
+	fluxbox -no-toolbar -rc "${HOME}/.boeingbot/fluxbox/init" &
 
 	echo "Starting x11vnc on port ${VNC_PORT}..."
 	x11vnc -display ":${DISPLAY_NUM}" \
@@ -95,25 +95,25 @@ start_browser_stack() {
 	echo "  - Display: :${DISPLAY_NUM}"
 	echo "  - VNC port: ${VNC_PORT}"
 	echo "  - Internal WebSocket port: ${WEBSOCKET_PORT}"
-	echo "  - Access via Nanobot UI BrowserView on http://localhost:${app_port}"
+	echo "  - Access via Boeingbot UI BrowserView on http://localhost:${app_port}"
 }
 
 if [ "$(id -u)" = "0" ]; then
 	prepare_runtime_dirs
 
-	exec runuser -u nanobot -- env \
-		HOME="${NANOBOT_HOME}" \
+	exec runuser -u boeingbot -- env \
+		HOME="${BOEINGBOT_HOME}" \
 		PATH="${BOOTSTRAP_PATH}" \
-		/usr/local/bin/nanobot "$@"
+		/usr/local/bin/boeingbot "$@"
 fi
 
-export HOME="${NANOBOT_HOME}"
+export HOME="${BOEINGBOT_HOME}"
 export PATH="${RUNTIME_PATH}"
 
-mkdir -p "${NANOBOT_HOME}/.nanobot/state" "${NANOBOT_HOME}/sessions"
+mkdir -p "${BOEINGBOT_HOME}/.boeingbot/state" "${BOEINGBOT_HOME}/sessions"
 
 if should_start_browser_stack "$@"; then
 	start_browser_stack
 fi
 
-exec /usr/local/libexec/nanobot "$@"
+exec /usr/local/libexec/boeingbot "$@"

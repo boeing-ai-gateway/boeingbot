@@ -1,4 +1,4 @@
-package obotmcp
+package boeingmcp
 
 import (
 	"context"
@@ -7,18 +7,18 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 const configuredMCPServersPromptSessionKey = "configuredMCPServersPrompt"
 const configuredMCPServersPromptFieldMaxRunes = 200
 
-// ConfigureIntegration wires Obot MCP integration into the agent by adding the
-// Obot discover server and the mcp-cli refresh tool to the agent's tools
-// and a cached snapshot of the user's configured Obot MCP servers to the system prompt.
+// ConfigureIntegration wires Boeing MCP integration into the agent by adding the
+// Boeing discover server and the mcp-cli refresh tool to the agent's tools
+// and a cached snapshot of the user's configured Boeing MCP servers to the system prompt.
 func ConfigureIntegration(ctx context.Context, agent *types.HookAgent, params *types.AgentConfigHook) {
-	configureIntegration(ctx, agent, params, obotConnectedServerLister{})
+	configureIntegration(ctx, agent, params, boeingConnectedServerLister{})
 }
 
 func configureIntegration(ctx context.Context, agent *types.HookAgent, params *types.AgentConfigHook, lister connectedServerLister) {
@@ -42,8 +42,8 @@ func configureIntegration(ctx context.Context, agent *types.HookAgent, params *t
 	params.MCPServers["mcp-server-search"] = mcpServer
 	agent.Tools = append(agent.Tools, "mcp-server-search")
 
-	params.MCPServers["nanobot.obot-mcp-cli"] = types.AgentConfigHookMCPServer{}
-	agent.Tools = append(agent.Tools, "nanobot.obot-mcp-cli/refreshMCPServerConfig")
+	params.MCPServers["boeingbot.boeing-mcp-cli"] = types.AgentConfigHookMCPServer{}
+	agent.Tools = append(agent.Tools, "boeingbot.boeing-mcp-cli/refreshMCPServerConfig")
 
 	root := session.Root()
 	var configuredServersPrompt string
@@ -57,7 +57,7 @@ func configureIntegration(ctx context.Context, agent *types.HookAgent, params *t
 		if errors.Is(err, ErrSearchNotConfigured) {
 			root.Set(configuredMCPServersPromptSessionKey, mcp.SavedString(""))
 		} else {
-			slog.Warn("failed to fetch connected MCP servers during Obot integration setup", "error", err)
+			slog.Warn("failed to fetch connected MCP servers during Boeing integration setup", "error", err)
 		}
 		return
 	}

@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
-	"github.com/obot-platform/nanobot/pkg/uuid"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/uuid"
 	"gorm.io/gorm"
 )
 
@@ -146,7 +146,7 @@ func (m *Manager) ExtractID(req *http.Request) string {
 	if id != "" {
 		return id
 	}
-	id = req.Header.Get("X-Nanobot-Session-Id")
+	id = req.Header.Get("X-Boeingbot-Session-Id")
 	if id != "" {
 		return id
 	}
@@ -166,10 +166,10 @@ func (m *Manager) ExtractID(req *http.Request) string {
 func checkAccount(ctx context.Context, serverSession *mcp.ServerSession) bool {
 	var (
 		account        string
-		nanobotContext = types.NanobotContext(ctx)
+		boeingbotContext = types.BoeingbotContext(ctx)
 	)
 	serverSession.GetSession().Get(types.AccountIDSessionKey, &account)
-	return account == nanobotContext.User.ID
+	return account == boeingbotContext.User.ID
 }
 
 func (m *Manager) Acquire(ctx context.Context, server mcp.MessageHandler, id string) (ret *mcp.ServerSession, found bool, retErr error) {

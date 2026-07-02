@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 )
 
 const testSessionID = "test-session-123"
@@ -70,7 +70,7 @@ func TestListFileResources(t *testing.T) {
 	// Create files in excluded directories (should not appear)
 	excludedDirFiles := []string{
 		".git/config",
-		".nanobot/status/todo.json",
+		".boeingbot/status/todo.json",
 		"node_modules/package/index.js",
 	}
 
@@ -87,9 +87,9 @@ func TestListFileResources(t *testing.T) {
 
 	// Create excluded files by name (should not appear)
 	excludedNameFiles := []string{
-		"nanobot.db",
-		"nanobot.db-journal",
-		"subdir/nanobot.db-journal", // Also test in subdirectory
+		"boeingbot.db",
+		"boeingbot.db-journal",
+		"subdir/boeingbot.db-journal", // Also test in subdirectory
 	}
 
 	for _, f := range excludedNameFiles {
@@ -351,7 +351,7 @@ func TestFileFilter(t *testing.T) {
 
 		// Specifically excluded hidden directories
 		{name: "hidden directory .git", path: ".git", isDir: true, expected: false},
-		{name: "hidden directory .nanobot", path: ".nanobot", isDir: true, expected: false},
+		{name: "hidden directory .boeingbot", path: ".boeingbot", isDir: true, expected: false},
 		{name: "hidden directory .hidden", path: ".hidden", isDir: true, expected: true}, // Changed: now allowed
 
 		// Excluded directories
@@ -383,10 +383,10 @@ func TestFileFilter(t *testing.T) {
 		{name: "excluded dotfile .DS_Store", path: ".DS_Store", isDir: false, expected: false}, // New: specifically excluded
 
 		// Excluded files by name
-		{name: "excluded file nanobot.db", path: "nanobot.db", isDir: false, expected: false},
-		{name: "excluded file nanobot.db-journal", path: "nanobot.db-journal", isDir: false, expected: false},
-		{name: "excluded file in subdir", path: "subdir/nanobot.db", isDir: false, expected: false},
-		{name: "excluded file nested", path: "some/path/nanobot.db-journal", isDir: false, expected: false},
+		{name: "excluded file boeingbot.db", path: "boeingbot.db", isDir: false, expected: false},
+		{name: "excluded file boeingbot.db-journal", path: "boeingbot.db-journal", isDir: false, expected: false},
+		{name: "excluded file in subdir", path: "subdir/boeingbot.db", isDir: false, expected: false},
+		{name: "excluded file nested", path: "some/path/boeingbot.db-journal", isDir: false, expected: false},
 	}
 
 	for _, tt := range tests {

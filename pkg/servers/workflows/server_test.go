@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 )
 
 // testdataDir returns the absolute path to the testdata directory
@@ -103,8 +103,8 @@ func TestResourcesList(t *testing.T) {
 	if testWf.Meta["license"] != "MIT" {
 		t.Errorf("test-workflow Meta[license] = %q, want 'MIT'", testWf.Meta["license"])
 	}
-	if testWf.Meta["compatibility"] != "nanobot >= 0.1.0" {
-		t.Errorf("test-workflow Meta[compatibility] = %q, want 'nanobot >= 0.1.0'", testWf.Meta["compatibility"])
+	if testWf.Meta["compatibility"] != "boeingbot >= 0.1.0" {
+		t.Errorf("test-workflow Meta[compatibility] = %q, want 'boeingbot >= 0.1.0'", testWf.Meta["compatibility"])
 	}
 
 	anotherWf := resourceMap["another"]
@@ -209,7 +209,7 @@ func TestResourcesRead(t *testing.T) {
 				"createdAt":     "2026-01-15T09:00:00Z",
 				"author":        "testuser",
 				"license":       "MIT",
-				"compatibility": "nanobot >= 0.1.0",
+				"compatibility": "boeingbot >= 0.1.0",
 			},
 		},
 		{

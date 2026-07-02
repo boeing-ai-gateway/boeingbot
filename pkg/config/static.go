@@ -1,15 +1,15 @@
 package config
 
 import (
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 var UI = types.Config{
 	Agents: map[string]types.Agent{
-		"nanobot.summary": {
+		"boeingbot.summary": {
 			HookAgent: types.HookAgent{
-				Name:  "nanobot.summary",
+				Name:  "boeingbot.summary",
 				Model: "mini",
 				Chat:  new(bool),
 				Instructions: types.DynamicInstructions{
@@ -24,25 +24,25 @@ var UI = types.Config{
 		},
 	},
 	Publish: types.Publish{
-		MCPServers: []string{"nanobot.meta", "nanobot.workflows", "nanobot.tasks"},
+		MCPServers: []string{"boeingbot.meta", "boeingbot.workflows", "boeingbot.tasks"},
 		Tools: []string{
-			"nanobot.workflow-tools/deleteWorkflow",
-			"nanobot.skills/installSkill",
-			"nanobot.skills/deleteSkill",
-			"nanobot.system/uploadFile",
-			"nanobot.system/deleteFile",
-			"nanobot.artifacts/publishArtifact",
-			"nanobot.artifacts/installArtifact",
+			"boeingbot.workflow-tools/deleteWorkflow",
+			"boeingbot.skills/installSkill",
+			"boeingbot.skills/deleteSkill",
+			"boeingbot.system/uploadFile",
+			"boeingbot.system/deleteFile",
+			"boeingbot.artifacts/publishArtifact",
+			"boeingbot.artifacts/installArtifact",
 		},
-		Resources: []string{"nanobot.system"},
+		Resources: []string{"boeingbot.system"},
 	},
 	MCPServers: map[string]mcp.Server{
-		"nanobot.meta":           {},
-		"nanobot.workflows":      {},
-		"nanobot.workflow-tools": {},
-		"nanobot.tasks":          {},
-		"nanobot.system":         {},
-		"nanobot.artifacts":      {},
-		"nanobot.skills":         {},
+		"boeingbot.meta":           {},
+		"boeingbot.workflows":      {},
+		"boeingbot.workflow-tools": {},
+		"boeingbot.tasks":          {},
+		"boeingbot.system":         {},
+		"boeingbot.artifacts":      {},
+		"boeingbot.skills":         {},
 	},
 }

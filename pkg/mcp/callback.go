@@ -133,7 +133,7 @@ func (s *callbackHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 		// Set the token in the cookie and redirect.
 		http.SetCookie(w, &http.Cookie{
-			Name:     "nanobot-token",
+			Name:     "boeingbot-token",
 			Value:    tok.AccessToken,
 			Path:     "/",
 			Secure:   r.TLS != nil || r.Header.Get("X-Forwarded-Proto") == "https",

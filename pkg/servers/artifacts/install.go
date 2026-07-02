@@ -9,11 +9,11 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/servers/agent"
-	"github.com/obot-platform/nanobot/pkg/servers/installzip"
-	obotconfig "github.com/obot-platform/nanobot/pkg/servers/obot"
-	"github.com/obot-platform/nanobot/pkg/skillformat"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/agent"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/installzip"
+	boeingconfig "github.com/boeing-ai-gateway/boeingbot/pkg/servers/boeing"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/skillformat"
 )
 
 type installArtifactParams struct {
@@ -33,7 +33,7 @@ func (s *Server) installArtifact(ctx context.Context, params installArtifactPara
 		return nil, fmt.Errorf("id is required")
 	}
 
-	cfg, err := getObotConfig(ctx)
+	cfg, err := getBoeingConfig(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -47,7 +47,7 @@ func (s *Server) installArtifact(ctx context.Context, params installArtifactPara
 	if err != nil {
 		return nil, fmt.Errorf("failed to create request: %w", err)
 	}
-	obotconfig.ApplyAuth(req, obotconfig.Config{AuthHeader: cfg.authHeader})
+	boeingconfig.ApplyAuth(req, boeingconfig.Config{AuthHeader: cfg.authHeader})
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {

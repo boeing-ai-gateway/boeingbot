@@ -6,9 +6,9 @@
 .venv
 .vscode
 bin/*
-.nanobot/*
+.boeingbot/*
 workflows/*
-nanobot
+boeingbot
 releases/*
 examples/customer/tools/travel2.sqlite
 *.db

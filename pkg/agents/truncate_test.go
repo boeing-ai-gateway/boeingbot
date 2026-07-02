@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 func makeTextContent(text string) []mcp.Content {
@@ -474,7 +474,7 @@ func TestTruncateToolResult_SmallContent(t *testing.T) {
 }
 
 func TestTruncateToolResult_LargeTextContent(t *testing.T) {
-	// Change to temp dir so .nanobot is created in a clean location
+	// Change to temp dir so .boeingbot is created in a clean location
 	origDir, _ := os.Getwd()
 	tmpDir := t.TempDir()
 	os.Chdir(tmpDir)

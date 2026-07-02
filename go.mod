@@ -1,8 +1,11 @@
-module github.com/obot-platform/nanobot
+module github.com/boeing-ai-gateway/boeingbot
 
 go 1.26.2
 
-replace github.com/pkoukk/tiktoken-go => github.com/thedadams/tiktoken-go v0.0.0-20260408142119-821fdf98ee43
+replace (
+	github.com/pkoukk/tiktoken-go => github.com/thedadams/tiktoken-go v0.0.0-20260408142119-821fdf98ee43
+	github.com/boeing-ai-gateway/mcp-oauth-proxy => ../mcp-oauth-proxy
+)
 
 require (
 	github.com/JohannesKaufmann/html-to-markdown/v2 v2.5.0
@@ -15,7 +18,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/hexops/autogold/v2 v2.3.0
 	github.com/maximhq/bifrost/core v1.5.12
-	github.com/obot-platform/mcp-oauth-proxy v0.0.3-0.20260526141817-32b8278fcf00
+	github.com/boeing-ai-gateway/mcp-oauth-proxy v0.0.3-0.20260526141817-32b8278fcf00
 	github.com/pkoukk/tiktoken-go v0.1.8
 	github.com/robfig/cron/v3 v3.0.1
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.2

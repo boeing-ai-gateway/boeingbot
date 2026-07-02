@@ -11,11 +11,11 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/obot-platform/mcp-oauth-proxy/pkg/oauth/validate"
-	"github.com/obot-platform/mcp-oauth-proxy/pkg/proxy"
-	proxytypes "github.com/obot-platform/mcp-oauth-proxy/pkg/types"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/mcp-oauth-proxy/pkg/oauth/validate"
+	"github.com/boeing-ai-gateway/mcp-oauth-proxy/pkg/proxy"
+	proxytypes "github.com/boeing-ai-gateway/mcp-oauth-proxy/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 type Auth struct {
@@ -98,9 +98,9 @@ func userFromHeaders(next http.Handler) http.Handler {
 			user.ID = user.Login
 		}
 
-		nctx := types.NanobotContext(req.Context())
+		nctx := types.BoeingbotContext(req.Context())
 		nctx.User = user
-		ctx := types.WithNanobotContext(mcp.WithUser(req.Context(), user), nctx)
+		ctx := types.WithBoeingbotContext(mcp.WithUser(req.Context(), user), nctx)
 		if token, _ := keys["access_token"].(string); token != "" {
 			ctx = mcp.WithToken(ctx, token)
 		}
@@ -120,7 +120,7 @@ func setupContext(auth Auth, next http.Handler) (http.Handler, error) {
 			if ok {
 				_ = json.Unmarshal([]byte(infoString), &user)
 			}
-			nctx := types.NanobotContext(req.Context())
+			nctx := types.BoeingbotContext(req.Context())
 			if user.ID == "" {
 				user.ID = user.Sub
 			}
@@ -129,7 +129,7 @@ func setupContext(auth Auth, next http.Handler) (http.Handler, error) {
 			}
 
 			nctx.User = user
-			ctx := types.WithNanobotContext(mcp.WithUser(req.Context(), user), nctx)
+			ctx := types.WithBoeingbotContext(mcp.WithUser(req.Context(), user), nctx)
 			if token, _ := info.Props["access_token"].(string); token != "" {
 				ctx = mcp.WithToken(ctx, token)
 			}
@@ -168,7 +168,7 @@ func mcpProxy(auth Auth, dsn string, next http.Handler) (http.Handler, error) {
 		OAuthJWKSURL:         auth.OAuthJWKSURL,
 		TrustedIssuer:        auth.TrustedIssuer,
 		TrustedAudiences:     auth.TrustedAudiences,
-		CookieNamePrefix:     "nanobot_",
+		CookieNamePrefix:     "boeingbot_",
 		APIKeyAuthWebhookURL: auth.APIKeyAuthWebhookURL,
 		MCPServerID:          auth.MCPServerID,
 	})

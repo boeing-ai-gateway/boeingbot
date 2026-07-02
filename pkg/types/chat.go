@@ -4,14 +4,14 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 )
 
 const (
 	AgentTool             = "chat-with-"
 	AgentToolDescription  = "Chat with the agent"
-	AttachmentMetaKey     = "ai.nanobot.meta/attachment"
-	SkipTruncationMetaKey = "ai.nanobot.meta/skip-truncation"
+	AttachmentMetaKey     = "ai.boeingbot.meta/attachment"
+	SkipTruncationMetaKey = "ai.boeingbot.meta/skip-truncation"
 )
 
 var ChatInputSchema = []byte(`{

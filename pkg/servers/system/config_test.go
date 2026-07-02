@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 // Helper function to create AgentPermissions from a map
@@ -312,11 +312,11 @@ func TestConfigAddsToolsForPermissions(t *testing.T) {
 
 	// Check that appropriate tools were added to Tools.
 	expectedTools := []string{
-		"nanobot.system/read",
-		"nanobot.system/write",
-		"nanobot.system/getSkill",
-		"nanobot.tasks",
-		"nanobot.workflow-tools",
+		"boeingbot.system/read",
+		"boeingbot.system/write",
+		"boeingbot.system/getSkill",
+		"boeingbot.tasks",
+		"boeingbot.workflow-tools",
 	}
 	for _, tool := range expectedTools {
 		found := false
@@ -331,11 +331,11 @@ func TestConfigAddsToolsForPermissions(t *testing.T) {
 		}
 	}
 
-	if _, ok := result.MCPServers["nanobot.workflow-tools"]; !ok {
-		t.Error("expected 'nanobot.workflow-tools' to be present in MCPServers")
+	if _, ok := result.MCPServers["boeingbot.workflow-tools"]; !ok {
+		t.Error("expected 'boeingbot.workflow-tools' to be present in MCPServers")
 	}
-	if _, ok := result.MCPServers["nanobot.tasks"]; !ok {
-		t.Error("expected 'nanobot.tasks' to be present in MCPServers")
+	if _, ok := result.MCPServers["boeingbot.tasks"]; !ok {
+		t.Error("expected 'boeingbot.tasks' to be present in MCPServers")
 	}
 }
 
@@ -418,14 +418,14 @@ func TestConfigHook_MCPServerSearch(t *testing.T) {
 
 			if !tt.shouldExist {
 				for _, tool := range result.Agent.Tools {
-					if tool == "nanobot.obot-mcp-cli/refreshMCPServerConfig" {
+					if tool == "boeingbot.boeing-mcp-cli/refreshMCPServerConfig" {
 						t.Errorf("refreshMCPServerConfig should not be added without MCP_SERVER_SEARCH_URL")
 					}
 				}
 				return
 			}
 
-			if !slices.Contains(result.Agent.Tools, "nanobot.obot-mcp-cli/refreshMCPServerConfig") {
+			if !slices.Contains(result.Agent.Tools, "boeingbot.boeing-mcp-cli/refreshMCPServerConfig") {
 				t.Error("expected refreshMCPServerConfig tool when MCP_SERVER_SEARCH_URL is configured")
 			}
 
@@ -451,12 +451,12 @@ func TestConfigHook_MCPServerSearch(t *testing.T) {
 	}
 }
 
-func TestConfigSkillsPermissionAddsNanobotSkillsWithObotURL(t *testing.T) {
+func TestConfigSkillsPermissionAddsBoeingbotSkillsWithBoeingURL(t *testing.T) {
 	server := NewServer("", "")
 	ctx := context.Background()
 	session := mcp.NewEmptySession(ctx)
 	session.Set(mcp.SessionEnvMapKey, map[string]string{
-		"OBOT_URL": "https://obot.example.com",
+		"BOEING_URL": "https://boeing.example.com",
 	})
 	ctx = mcp.WithSession(ctx, session)
 
@@ -473,23 +473,23 @@ func TestConfigSkillsPermissionAddsNanobotSkillsWithObotURL(t *testing.T) {
 		t.Fatalf("config() failed: %v", err)
 	}
 
-	if _, ok := result.MCPServers["nanobot.skills"]; !ok {
-		t.Fatal("expected nanobot.skills MCP server to be injected")
+	if _, ok := result.MCPServers["boeingbot.skills"]; !ok {
+		t.Fatal("expected boeingbot.skills MCP server to be injected")
 	}
 
 	found := false
 	for _, tool := range result.Agent.Tools {
-		if tool == "nanobot.skills" {
+		if tool == "boeingbot.skills" {
 			found = true
 			break
 		}
 	}
 	if !found {
-		t.Fatal("expected nanobot.skills to be added to agent tools")
+		t.Fatal("expected boeingbot.skills to be added to agent tools")
 	}
 }
 
-func TestConfigSkillsPermissionSkipsNanobotSkillsWithoutObotURL(t *testing.T) {
+func TestConfigSkillsPermissionSkipsBoeingbotSkillsWithoutBoeingURL(t *testing.T) {
 	server := NewServer("", "")
 	ctx := context.Background()
 	session := mcp.NewEmptySession(ctx)
@@ -509,13 +509,13 @@ func TestConfigSkillsPermissionSkipsNanobotSkillsWithoutObotURL(t *testing.T) {
 		t.Fatalf("config() failed: %v", err)
 	}
 
-	if _, ok := result.MCPServers["nanobot.skills"]; ok {
-		t.Fatal("did not expect nanobot.skills MCP server without OBOT_URL")
+	if _, ok := result.MCPServers["boeingbot.skills"]; ok {
+		t.Fatal("did not expect boeingbot.skills MCP server without BOEING_URL")
 	}
 
 	for _, tool := range result.Agent.Tools {
-		if tool == "nanobot.skills" {
-			t.Fatal("did not expect nanobot.skills tool without OBOT_URL")
+		if tool == "boeingbot.skills" {
+			t.Fatal("did not expect boeingbot.skills tool without BOEING_URL")
 		}
 	}
 }

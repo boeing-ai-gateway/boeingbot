@@ -144,10 +144,10 @@ $effect(() => {
 
 // Split elicitations: question type renders inline, others render as modal
 const questionElicitation = $derived(
-	elicitations?.find((e) => e._meta?.["ai.nanobot.meta/question"]) ?? null,
+	elicitations?.find((e) => e._meta?.["ai.boeingbot.meta/question"]) ?? null,
 );
 const modalElicitation = $derived(
-	elicitations?.find((e) => !e._meta?.["ai.nanobot.meta/question"]) ?? null,
+	elicitations?.find((e) => !e._meta?.["ai.boeingbot.meta/question"]) ?? null,
 );
 
 // Watch for changes to the last message ID and scroll to bottom

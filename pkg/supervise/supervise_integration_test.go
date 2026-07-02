@@ -17,7 +17,7 @@ import (
 
 func TestExecSupervisorCleansUpGrandchildrenOnStdinClose(t *testing.T) {
 	repoRoot := superviseRepoRoot(t)
-	binPath := buildNanobotBinary(t, repoRoot)
+	binPath := buildBoeingbotBinary(t, repoRoot)
 	helperPath, pidFile := writeGrandchildHelper(t)
 
 	cmd, stdin, output := startExecSupervisor(t, binPath, helperPath, supervisorStartOptions{
@@ -35,7 +35,7 @@ func TestExecSupervisorCleansUpGrandchildrenOnStdinClose(t *testing.T) {
 
 func TestExecSupervisorCleansUpGrandchildrenOnStdinCloseWithSplitChildGroup(t *testing.T) {
 	repoRoot := superviseRepoRoot(t)
-	binPath := buildNanobotBinary(t, repoRoot)
+	binPath := buildBoeingbotBinary(t, repoRoot)
 	helperPath, pidFile := writeGrandchildHelper(t)
 
 	cmd, stdin, output := startExecSupervisor(t, binPath, helperPath, supervisorStartOptions{
@@ -53,7 +53,7 @@ func TestExecSupervisorCleansUpGrandchildrenOnStdinCloseWithSplitChildGroup(t *t
 
 func TestExecSupervisorCleansUpGrandchildrenWhenDirectChildExitsOnEOF(t *testing.T) {
 	repoRoot := superviseRepoRoot(t)
-	binPath := buildNanobotBinary(t, repoRoot)
+	binPath := buildBoeingbotBinary(t, repoRoot)
 	helperPath, pidFile := writeEarlyExitGrandchildHelper(t)
 
 	cmd, stdin, output := startExecSupervisor(t, binPath, helperPath, supervisorStartOptions{
@@ -79,7 +79,7 @@ func TestExecSupervisorCleansUpGrandchildrenWhenDirectChildExitsOnEOF(t *testing
 
 func TestExecSupervisorCleansUpGrandchildrenWhenDirectChildExitsImmediately(t *testing.T) {
 	repoRoot := superviseRepoRoot(t)
-	binPath := buildNanobotBinary(t, repoRoot)
+	binPath := buildBoeingbotBinary(t, repoRoot)
 	helperPath, pidFile := writeImmediateExitGrandchildHelper(t)
 
 	cmd, _, output := startExecSupervisor(t, binPath, helperPath, supervisorStartOptions{
@@ -115,7 +115,7 @@ func startExecSupervisor(t *testing.T, binPath, helperPath string, opts supervis
 		}
 	}
 	if err := cmd.Start(); err != nil {
-		t.Fatalf("failed to start nanobot _exec: %v", err)
+		t.Fatalf("failed to start boeingbot _exec: %v", err)
 	}
 	return cmd, stdin, &output
 }
@@ -125,9 +125,9 @@ func waitForExit(t *testing.T, cmd *exec.Cmd, output *strings.Builder) {
 
 	err := cmd.Wait()
 	if err == nil {
-		t.Logf("nanobot _exec output:\n%s", strings.TrimSpace(output.String()))
+		t.Logf("boeingbot _exec output:\n%s", strings.TrimSpace(output.String()))
 	} else {
-		t.Logf("nanobot _exec exited with %v\n%s", err, strings.TrimSpace(output.String()))
+		t.Logf("boeingbot _exec exited with %v\n%s", err, strings.TrimSpace(output.String()))
 	}
 }
 
@@ -233,14 +233,14 @@ func superviseRepoRoot(t *testing.T) string {
 	return filepath.Clean(filepath.Join(wd, "..", ".."))
 }
 
-func buildNanobotBinary(t *testing.T, repoRoot string) string {
+func buildBoeingbotBinary(t *testing.T, repoRoot string) string {
 	t.Helper()
-	binPath := filepath.Join(t.TempDir(), "nanobot-test-bin")
+	binPath := filepath.Join(t.TempDir(), "boeingbot-test-bin")
 	cmd := exec.Command("go", "build", "-o", binPath, ".")
 	cmd.Dir = repoRoot
 	output, err := cmd.CombinedOutput()
 	if err != nil {
-		t.Fatalf("failed to build nanobot binary: %v\n%s", err, strings.TrimSpace(string(output)))
+		t.Fatalf("failed to build boeingbot binary: %v\n%s", err, strings.TrimSpace(string(output)))
 	}
 	return binPath
 }

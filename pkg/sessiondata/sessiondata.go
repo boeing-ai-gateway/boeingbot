@@ -12,11 +12,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/mcp/auditlogs"
-	"github.com/obot-platform/nanobot/pkg/schema"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp/auditlogs"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/schema"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 const (
@@ -125,9 +125,9 @@ func (d *Data) Agents(ctx context.Context) ([]types.AgentDisplay, error) {
 				name = key
 			}
 
-			icon, _ := c.Session.InitializeResult.Capabilities.Experimental["ai.nanobot.meta/icon"].(string)
-			iconDark, _ := c.Session.InitializeResult.Capabilities.Experimental["ai.nanobot.meta/icon"].(string)
-			starterMessages, _ := c.Session.InitializeResult.Capabilities.Experimental["ai.nanobot.meta/starter-messages"].(string)
+			icon, _ := c.Session.InitializeResult.Capabilities.Experimental["ai.boeingbot.meta/icon"].(string)
+			iconDark, _ := c.Session.InitializeResult.Capabilities.Experimental["ai.boeingbot.meta/icon"].(string)
+			starterMessages, _ := c.Session.InitializeResult.Capabilities.Experimental["ai.boeingbot.meta/starter-messages"].(string)
 
 			agentDisplay = types.AgentDisplay{
 				ID:              key,
@@ -197,7 +197,7 @@ func GetHostURL(req *http.Request) string {
 func (d *Data) getAndSetConfig(ctx context.Context, defaultConfig types.ConfigFactory) (types.Config, error) {
 	var (
 		c        types.Config
-		nctx     = types.NanobotContext(ctx)
+		nctx     = types.BoeingbotContext(ctx)
 		session  = mcp.SessionFromContext(ctx)
 		profiles string
 		err      error
@@ -342,7 +342,7 @@ func (d *Data) Sync(ctx context.Context, defaultConfig types.ConfigFactory) erro
 	var (
 		session      = mcp.SessionFromContext(ctx)
 		existingHash string
-		nctx         = types.NanobotContext(ctx)
+		nctx         = types.BoeingbotContext(ctx)
 	)
 
 	if nctx.User.ID != "" {

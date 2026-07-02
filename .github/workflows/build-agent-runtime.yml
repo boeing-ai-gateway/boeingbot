@@ -37,11 +37,11 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/nanobot-agent-runtime:main
+            ghcr.io/${{ github.repository_owner }}/boeingbot-agent-runtime:main
           labels: |
             org.opencontainers.image.created=${{ github.event.repository.updated_at }}
-            org.opencontainers.image.title=nanobot-agent-runtime
+            org.opencontainers.image.title=boeingbot-agent-runtime
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.version=main
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.description=Nanobot agent runtime dependencies
+            org.opencontainers.image.description=Boeingbot agent runtime dependencies

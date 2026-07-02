@@ -1,6 +1,6 @@
 package types
 
-import "github.com/obot-platform/nanobot/pkg/mcp"
+import "github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 
 const PreviousExecutionKey = "thread"
 

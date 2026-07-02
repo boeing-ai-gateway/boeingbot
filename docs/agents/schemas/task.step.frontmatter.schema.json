@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://nanobot.dev/schemas/task.step.frontmatter.schema.json",
-  "title": "Nanobot Task Step Front Matter",
+  "$id": "https://boeingbot.dev/schemas/task.step.frontmatter.schema.json",
+  "title": "Boeingbot Task Step Front Matter",
   "type": "object",
   "additionalProperties": false,
   "required": ["name"],
@@ -55,7 +55,7 @@
     },
 
     "tasks": {
-      "description": "Tasks visible/available while executing this step (task IDs are directory paths under .nanobot/tasks).",
+      "description": "Tasks visible/available while executing this step (task IDs are directory paths under .boeingbot/tasks).",
       "type": "array",
       "items": { "type": "string", "minLength": 1 },
       "default": ["inherit"]

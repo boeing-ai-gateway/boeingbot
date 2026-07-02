@@ -13,13 +13,13 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/agents"
-	"github.com/obot-platform/nanobot/pkg/config"
-	"github.com/obot-platform/nanobot/pkg/llm"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/runtime"
-	"github.com/obot-platform/nanobot/pkg/servers/system"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/agents"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/config"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/llm"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/runtime"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/system"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 var numRuns = flag.Int("runs", 5, "number of times to run each prompt")
@@ -130,7 +130,7 @@ func stubMCPHandler() mcp.MessageHandler {
 	})
 }
 
-// newTestRuntime creates a Runtime and installs a toolCallRecorder on nanobot.system.
+// newTestRuntime creates a Runtime and installs a toolCallRecorder on boeingbot.system.
 // The agent has no pre-loaded instructions; it discovers the workflows skill naturally
 // via the getSkill tool that the config hook injects.
 func newTestRuntime(t *testing.T, completer types.Completer, recorder *toolCallRecorder) (context.Context, *agents.Agents) {
@@ -142,15 +142,15 @@ func newTestRuntime(t *testing.T, completer types.Completer, recorder *toolCallR
 	}
 
 	// Wrap the real system server so we can record and intercept tool calls.
-	rt.AddServer("nanobot.system", func(string) mcp.MessageHandler {
+	rt.AddServer("boeingbot.system", func(string) mcp.MessageHandler {
 		return recorder.wrap(system.NewServer("", ""))
 	})
-	// nanobot.tasks is only registered when LoopbackURL+Store are set; stub it so
+	// boeingbot.tasks is only registered when LoopbackURL+Store are set; stub it so
 	// the config hook doesn't fail when it adds the server to MCPServers.
-	rt.AddServer("nanobot.tasks", func(string) mcp.MessageHandler { return stubMCPHandler() })
+	rt.AddServer("boeingbot.tasks", func(string) mcp.MessageHandler { return stubMCPHandler() })
 
-	// Load the production config (builtin nanobot agent) from the standard location.
-	// config.Load handles a missing .nanobot/ directory gracefully.
+	// Load the production config (builtin boeingbot agent) from the standard location.
+	// config.Load handles a missing .boeingbot/ directory gracefully.
 	cfg, _, err := config.Load(context.Background(), config.DefaultConfigPath, true)
 	if err != nil {
 		t.Fatalf("config.Load failed: %v", err)
@@ -163,7 +163,7 @@ func newTestRuntime(t *testing.T, completer types.Completer, recorder *toolCallR
 
 func runAgent(ctx context.Context, svc *agents.Agents, prompt string) error {
 	_, err := svc.Complete(ctx, types.CompletionRequest{
-		Agent: "nanobot",
+		Agent: "boeingbot",
 		Input: []types.Message{{
 			Role: "user",
 			Items: []types.CompletionItem{{

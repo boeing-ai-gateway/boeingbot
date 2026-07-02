@@ -4,18 +4,18 @@ import (
 	"os"
 	"text/tabwriter"
 
-	"github.com/obot-platform/nanobot/pkg/log"
-	"github.com/obot-platform/nanobot/pkg/tools"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/log"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/tools"
 	"github.com/spf13/cobra"
 )
 
 type Targets struct {
-	n         *Nanobot
+	n         *Boeingbot
 	MCPServer []string `usage:"Specific MCP server name to query (default: all)" short:"s" name:"mcp-server"`
 	Output    string   `usage:"Output format (json, yaml, table)" short:"o" default:"table"`
 }
 
-func NewTargets(n *Nanobot) *Targets {
+func NewTargets(n *Boeingbot) *Targets {
 	return &Targets{
 		n: n,
 	}
@@ -24,12 +24,12 @@ func NewTargets(n *Nanobot) *Targets {
 func (t *Targets) Customize(cmd *cobra.Command) {
 	cmd.Hidden = true
 	cmd.Use = "targets [flags]"
-	cmd.Short = "List the available tools, agents, flows that can be called using \"nanobot call\"."
+	cmd.Short = "List the available tools, agents, flows that can be called using \"boeingbot call\"."
 	cmd.Aliases = []string{"target", "t"}
 	cmd.Args = cobra.NoArgs
 	cmd.Example = `
-  # List the tools from nanobot.yaml in the current directory
-  nanobot targets -c ./nanobot.yaml
+  # List the tools from boeingbot.yaml in the current directory
+  boeingbot targets -c ./boeingbot.yaml
 `
 }
 

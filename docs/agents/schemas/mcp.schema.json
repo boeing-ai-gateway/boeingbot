@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://nanobot.dev/schemas/mcp.schema.json",
-  "title": "Nanobot MCP Configuration",
+  "$id": "https://boeingbot.dev/schemas/mcp.schema.json",
+  "title": "Boeingbot MCP Configuration",
   "type": "object",
   "additionalProperties": false,
   "required": ["mcpServers"],

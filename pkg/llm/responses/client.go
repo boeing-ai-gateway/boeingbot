@@ -10,10 +10,10 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/log"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/log"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 type Client struct {
@@ -97,7 +97,7 @@ func (c *Client) complete(ctx context.Context, agentName string, req Request, op
 	}
 	defer httpResp.Body.Close()
 
-	inputReplacement := httpResp.Header.Get("X-Obot-Message-Policy-Replacement")
+	inputReplacement := httpResp.Header.Get("X-Boeing-Message-Policy-Replacement")
 
 	if httpResp.StatusCode != http.StatusOK {
 		body, _ := io.ReadAll(httpResp.Body)

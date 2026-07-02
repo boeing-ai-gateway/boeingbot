@@ -14,10 +14,10 @@ import (
 
 	"log/slog"
 
-	"github.com/obot-platform/nanobot/pkg/envvar"
-	"github.com/obot-platform/nanobot/pkg/mcp/sandbox"
-	"github.com/obot-platform/nanobot/pkg/supervise"
-	"github.com/obot-platform/nanobot/pkg/system"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/envvar"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp/sandbox"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/supervise"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/system"
 )
 
 type Runner struct {
@@ -60,14 +60,14 @@ func (r *Runner) newCommand(ctx context.Context, currentEnv map[string]string, r
 		}
 		publishPorts = append(publishPorts, portStr)
 		currentEnv["port:"+port] = portStr
-		currentEnv["nanobot:port:"+port] = portStr
+		currentEnv["boeingbot:port:"+port] = portStr
 	}
 
 	config.BaseURL = envvar.ReplaceString(currentEnv, config.BaseURL)
 
 	command, args, env := envvar.ReplaceEnv(currentEnv, config.Command, config.Args, config.Env)
-	if !config.Sandboxed || command == "nanobot" {
-		if command == "nanobot" {
+	if !config.Sandboxed || command == "boeingbot" {
+		if command == "boeingbot" {
 			command = system.Bin()
 		}
 		internalCtx, forceCancel := context.WithCancel(context.Background())

@@ -5,18 +5,18 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/session"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/session"
 	"github.com/spf13/cobra"
 )
 
 type Sessions struct {
-	Nanobot *Nanobot
+	Boeingbot *Boeingbot
 	Output  string `usage:"Output format (json, yaml, table)" short:"o" default:"table"`
 }
 
-func NewSessions(n *Nanobot) *Sessions {
+func NewSessions(n *Boeingbot) *Sessions {
 	return &Sessions{
-		Nanobot: n,
+		Boeingbot: n,
 	}
 }
 
@@ -29,7 +29,7 @@ func (t *Sessions) Customize(cmd *cobra.Command) {
 }
 
 func (t *Sessions) Run(cmd *cobra.Command, args []string) error {
-	store, err := session.NewStoreFromDSN(t.Nanobot.DSN())
+	store, err := session.NewStoreFromDSN(t.Boeingbot.DSN())
 	if err != nil {
 		return err
 	}

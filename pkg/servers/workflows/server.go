@@ -10,12 +10,12 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/obot-platform/nanobot/pkg/fileuri"
-	"github.com/obot-platform/nanobot/pkg/fswatch"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/skillformat"
-	"github.com/obot-platform/nanobot/pkg/types"
-	"github.com/obot-platform/nanobot/pkg/version"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/fileuri"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/fswatch"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/skillformat"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/version"
 	"log/slog"
 )
 

@@ -66,7 +66,7 @@ jobs:
         run: go generate ./...
 
       - name: Build
-        run: CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X github.com/obot-platform/nanobot/pkg/version.Tag=${{ github.sha }} -X github.com/obot-platform/nanobot/pkg/version.BaseImage=ghcr.io/obot-platform/nanobot:${{ github.sha }}" -o nanobot .
+        run: CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X github.com/boeing-ai-gateway/boeingbot/pkg/version.Tag=${{ github.sha }} -X github.com/boeing-ai-gateway/boeingbot/pkg/version.BaseImage=ghcr.io/boeing-ai-gateway/boeingbot:${{ github.sha }}" -o boeingbot .
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
@@ -77,15 +77,15 @@ jobs:
           push: true
           target: release
           tags: |
-            ghcr.io/obot-platform/nanobot:main
-            ghcr.io/obot-platform/nanobot:${{ github.sha }}
+            ghcr.io/boeing-ai-gateway/boeingbot:main
+            ghcr.io/boeing-ai-gateway/boeingbot:${{ github.sha }}
           labels: |
             org.opencontainers.image.created=${{ github.event.head_commit.timestamp }}
-            org.opencontainers.image.title=nanobot
+            org.opencontainers.image.title=boeingbot
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.version=main
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.description=Nanobot CLI
+            org.opencontainers.image.description=Boeingbot CLI
 
       - name: Build and push agent runtime Docker image
         if: steps.changes.outputs['agent-runtime'] == 'true'
@@ -96,15 +96,15 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ghcr.io/obot-platform/nanobot-agent-runtime:main
-            ghcr.io/obot-platform/nanobot-agent-runtime:${{ github.sha }}
+            ghcr.io/boeing-ai-gateway/boeingbot-agent-runtime:main
+            ghcr.io/boeing-ai-gateway/boeingbot-agent-runtime:${{ github.sha }}
           labels: |
             org.opencontainers.image.created=${{ github.event.head_commit.timestamp }}
-            org.opencontainers.image.title=nanobot-agent-runtime
+            org.opencontainers.image.title=boeingbot-agent-runtime
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.version=main
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.description=Nanobot agent runtime dependencies
+            org.opencontainers.image.description=Boeingbot agent runtime dependencies
 
       - name: Build and push agent Docker image
         uses: docker/build-push-action@v6
@@ -116,12 +116,12 @@ jobs:
           push: true
           target: release
           tags: |
-            ghcr.io/obot-platform/nanobot-agent:main
-            ghcr.io/obot-platform/nanobot-agent:${{ github.sha }}
+            ghcr.io/boeing-ai-gateway/boeingbot-agent:main
+            ghcr.io/boeing-ai-gateway/boeingbot-agent:${{ github.sha }}
           labels: |
             org.opencontainers.image.created=${{ github.event.head_commit.timestamp }}
-            org.opencontainers.image.title=nanobot-agent
+            org.opencontainers.image.title=boeingbot-agent
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.version=main
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.description=Nanobot agent image with browser automation support
+            org.opencontainers.image.description=Boeingbot agent image with browser automation support

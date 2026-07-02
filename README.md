@@ -1,14 +1,14 @@
-![Nanobot](docs/header.svg)
+![Boeingbot](docs/header.svg)
 
-# Nanobot - Build MCP Agents
+# Boeingbot - Build MCP Agents
 
 > **Warning**
 > This project is under heavy development and is moving away from its original design and intent. Expect significant breaking changes, architectural shifts, and evolving APIs.
 
-Nanobot enables building agents with MCP and MCP-UI by providing a flexible MCP host.
+Boeingbot enables building agents with MCP and MCP-UI by providing a flexible MCP host.
 While existing applications like VSCode, Claude, Cursor, ChatGPT, and Goose all include an MCP host,
-Nanobot is designed to be a standalone, open-source MCP host that can be easily deployed or integrated into
-your applications. You can use Nanobot to create your own dedicated MCP and MCP-UI powered chatbot.
+Boeingbot is designed to be a standalone, open-source MCP host that can be easily deployed or integrated into
+your applications. You can use Boeingbot to create your own dedicated MCP and MCP-UI powered chatbot.
 
 ## What is an MCP Host?
 
@@ -22,20 +22,20 @@ an agent.
 
 ## Examples
 
-Here are some examples of Nanobots in action:
-- [Blackjack Game](https://blackjack.nanobot.ai) [(config)](./examples/blackjack.yaml) [(mcp source)](https://github.com/nanobot-ai/blackjack)
-- [Hugging Face MCP](https://huggingface.nanobot.ai) [(config)](./examples/huggingface.yaml)
-- [Shopping/Shopify](https://shopping.nanobot.ai) [(config)](./examples/shopping.yaml)
+Here are some examples of Boeingbots in action:
+- [Blackjack Game](https://blackjack.boeingbot.ai) [(config)](./examples/blackjack.yaml) [(mcp source)](https://github.com/boeingbot-ai/blackjack)
+- [Hugging Face MCP](https://huggingface.boeingbot.ai) [(config)](./examples/huggingface.yaml)
+- [Shopping/Shopify](https://shopping.boeingbot.ai) [(config)](./examples/shopping.yaml)
 
 ## Installation
 
-Nanobot can be installed via [Homebrew](https://brew.sh/):
+Boeingbot can be installed via [Homebrew](https://brew.sh/):
 
 ```bash
-brew install obot-platform/tap/nanobot
+brew install boeing-ai-gateway/tap/boeingbot
 ```
 
-This will give you the `nanobot` CLI, which you can use to run and manage your MCP host.
+This will give you the `boeingbot` CLI, which you can use to run and manage your MCP host.
 
 ---
 
@@ -45,14 +45,14 @@ This will give you the `nanobot` CLI, which you can use to run and manage your M
 
 ## Configuration
 
-Nanobot supports two configuration formats:
+Boeingbot supports two configuration formats:
 
-1. **Single File Configuration** - A `nanobot.yaml` file
+1. **Single File Configuration** - A `boeingbot.yaml` file
 2. **Directory-Based Configuration** - A directory with `.md` agent files
 
 ### Single File Configuration
 
-Nanobot supports the following providers:
+Boeingbot supports the following providers:
 
 - **OpenAI** (e.g. `gpt-4`)
 - **Anthropic** (e.g. `claude-3`)
@@ -67,11 +67,11 @@ export OPENAI_API_KEY=sk-...
 export ANTHROPIC_API_KEY=sk-ant-...
 ```
 
-Nanobot automatically selects the correct provider based on the model specified.
+Boeingbot automatically selects the correct provider based on the model specified.
 
 ---
 
-Create a configuration file (e.g. `nanobot.yaml`) that defines your agents and MCP servers.
+Create a configuration file (e.g. `boeingbot.yaml`) that defines your agents and MCP servers.
 
 **Example:**
 
@@ -84,26 +84,26 @@ agents:
 
 mcpServers:
   blackjackmcp:
-    url: https://blackjack.nanobot.ai/mcp
+    url: https://blackjack.boeingbot.ai/mcp
 ```
 
-Start Nanobot with:
+Start Boeingbot with:
 
 ```bash
-nanobot run ./nanobot.yaml
+boeingbot run ./boeingbot.yaml
 ```
 
 The UI will be available at [http://localhost:8080](http://localhost:8080).
 
 ### Directory-Based Configuration
 
-You can organize your configuration as a directory with a top-level `nanobot.yaml` for shared settings and individual `.md` files for each agent.
+You can organize your configuration as a directory with a top-level `boeingbot.yaml` for shared settings and individual `.md` files for each agent.
 
 **Directory Structure:**
 
 ```
 my-config/
-├── nanobot.yaml         # Shared config: mcpServers, llmProviders, env, etc.
+├── boeingbot.yaml         # Shared config: mcpServers, llmProviders, env, etc.
 └── agents/              # Agent definitions directory
     ├── main.md          # Main agent (auto-set as entrypoint)
     └── helper.md        # Additional agent
@@ -113,7 +113,7 @@ my-config/
 
 `openai` and `anthropic` are built-in providers — set `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` and they work with no additional config. Use the `{provider}/{model}` format in the `model` field to select a provider.
 
-Additional providers (Azure, Bedrock, Ollama, etc.) can be configured in `nanobot.yaml` under `llmProviders`. 
+Additional providers (Azure, Bedrock, Ollama, etc.) can be configured in `boeingbot.yaml` under `llmProviders`. 
 
 Each entry specifies a `dialect` (the API protocol), credentials, and base URL. The `dialect` field accepts:
 
@@ -163,7 +163,7 @@ llmProviders:
 
 </details>
 
-**`nanobot.yaml`** defines shared resources available to all agents:
+**`boeingbot.yaml`** defines shared resources available to all agents:
 
 ```yaml
 llmProviders:
@@ -194,24 +194,24 @@ You are a helpful shopping assistant.
 Help users find products and answer their questions.
 ```
 
-The YAML front-matter supports all agent configuration fields (model, name, mcpServers, tools, temperature, etc.), and the markdown body becomes the agent's instructions. Markdown agents take precedence over any agents defined in `nanobot.yaml` with the same name.
+The YAML front-matter supports all agent configuration fields (model, name, mcpServers, tools, temperature, etc.), and the markdown body becomes the agent's instructions. Markdown agents take precedence over any agents defined in `boeingbot.yaml` with the same name.
 
 **Usage:**
 
 ```bash
-nanobot run ./my-config/
+boeingbot run ./my-config/
 ```
 
-The default config path is `.nanobot/`, so `nanobot run` with no arguments will use that directory if it exists.
+The default config path is `.boeingbot/`, so `boeingbot run` with no arguments will use that directory if it exists.
 
 **Features:**
 
 - **Agent directory**: All agent `.md` files must be in the `agents/` subdirectory
 - **Auto-entrypoint**: If `agents/main.md` exists, it's automatically set as the default agent
-- **Markdown precedence**: Agents defined in `agents/*.md` override same-named agents in `nanobot.yaml`
+- **Markdown precedence**: Agents defined in `agents/*.md` override same-named agents in `boeingbot.yaml`
 - **README.md**: Automatically ignored in the `agents/` directory (use it for documentation)
 
-> **Deprecated:** `mcp-servers.yaml` and `mcp-servers.json` are still supported for backwards compatibility but are deprecated. Define `mcpServers` in `nanobot.yaml` instead.
+> **Deprecated:** `mcp-servers.yaml` and `mcp-servers.json` are still supported for backwards compatibility but are deprecated. Define `mcpServers` in `boeingbot.yaml` instead.
 
 See the [directory-config example](./examples/directory-config/) for a complete working example.
 
@@ -219,7 +219,7 @@ See the [directory-config example](./examples/directory-config/) for a complete 
 
 ## Development & Contribution
 
-Contributions are welcome! Nanobot is still in **alpha**, so expect active development and rapid changes.
+Contributions are welcome! Boeingbot is still in **alpha**, so expect active development and rapid changes.
 
 ### Build from Source
 
@@ -229,7 +229,7 @@ make
 
 ### Working on the UI
 
-The Nanobot UI lives in the `./ui` directory. To develop against it:
+The Boeingbot UI lives in the `./ui` directory. To develop against it:
 
 1. Remove the old build artifacts:
 
@@ -237,7 +237,7 @@ The Nanobot UI lives in the `./ui` directory. To develop against it:
    rm -rf ./ui/dist
    ```
 
-2. Rebuild the Nanobot binary:
+2. Rebuild the Boeingbot binary:
 
    ```bash
    make
@@ -251,13 +251,13 @@ The Nanobot UI lives in the `./ui` directory. To develop against it:
    ```
 
 4. The UI must be served from port **5173**.\
-   Nanobot runs on port **8080** and will forward UI requests to `:5173`.
+   Boeingbot runs on port **8080** and will forward UI requests to `:5173`.
 
 ---
 
 ## Features & Roadmap
 
-Nanobot aims to be a **fully compliant MCP Host** and support all MCP + MCP-UI features.
+Boeingbot aims to be a **fully compliant MCP Host** and support all MCP + MCP-UI features.
 
 | Feature Category           | Feature | Status        |
 | -------------------------- |---------| ------------- |
@@ -285,11 +285,11 @@ Nanobot aims to be a **fully compliant MCP Host** and support all MCP + MCP-UI f
 
 ## License
 
-Nanobot is licensed under the [Apache 2.0 License](LICENSE).
+Boeingbot is licensed under the [Apache 2.0 License](LICENSE).
 
 ---
 
 ## Links
 
-- Website: [nanobot.ai](https://nanobot.ai)
-- GitHub: [github.com/obot-platform/nanobot](https://github.com/obot-platform/nanobot)
+- Website: [boeingbot.ai](https://boeingbot.ai)
+- GitHub: [github.com/boeing-ai-gateway/boeingbot](https://github.com/boeing-ai-gateway/boeingbot)

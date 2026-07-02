@@ -12,14 +12,14 @@ import (
 	"slices"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/expr"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/runtime"
-	"github.com/obot-platform/nanobot/pkg/session"
-	"github.com/obot-platform/nanobot/pkg/sessiondata"
-	"github.com/obot-platform/nanobot/pkg/tools"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/expr"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/runtime"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/session"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/sessiondata"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/tools"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 type Server struct {
@@ -409,11 +409,11 @@ func (s *Server) handleInitialize(ctx context.Context, msg mcp.Message, payload 
 		meta["intro"] = intro
 	}
 	if len(meta) > 0 {
-		experimental[types.MetaNanobot] = meta
+		experimental[types.MetaBoeingbot] = meta
 	}
 
 	if c.Publish.IsSingleServerProxy() {
-		// This nanobot just exposes a single MCP server. Call the initialize directly and return its response.
+		// This boeingbot just exposes a single MCP server. Call the initialize directly and return its response.
 		c, err := s.data.InitializedClient(ctx, c.Publish.MCPServers[0])
 		if err != nil {
 			return fmt.Errorf("failed to initialize client: %w", err)

@@ -29,7 +29,7 @@ interface StoredSession {
 	initializeResult?: InitializationResult;
 }
 
-// This is a simple MCP client that works for specifically how nanobot will reply. It makes
+// This is a simple MCP client that works for specifically how boeingbot will reply. It makes
 // certain assumptions about session support and non-SSE responses to POSTs.
 export class SimpleClient {
 	readonly #url: string;
@@ -165,7 +165,7 @@ export class SimpleClient {
 							elicitation: {},
 						},
 						clientInfo: {
-							name: "nanobot-ui",
+							name: "boeingbot-ui",
 							version: "0.0.1",
 						},
 					},
@@ -413,7 +413,7 @@ export class SimpleClient {
 				arguments: opts?.payload || {},
 				...(opts?.async && {
 					_meta: {
-						"ai.nanobot.async": true,
+						"ai.boeingbot.async": true,
 						progressToken: opts?.progressToken,
 					},
 				}),
@@ -447,7 +447,7 @@ export class SimpleClient {
 			{
 				...(prefixes && {
 					_meta: {
-						"ai.nanobot": {
+						"ai.boeingbot": {
 							prefix: prefixes.length === 1 ? prefixes[0] : prefixes,
 						},
 					},

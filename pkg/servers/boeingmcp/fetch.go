@@ -1,4 +1,4 @@
-package obotmcp
+package boeingmcp
 
 import (
 	"context"
@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 )
 
 const connectedServersCacheTTL = 15 * time.Minute
@@ -51,9 +51,9 @@ func (c *connectedServersCache) invalidate() {
 // all sessions should share the same connected-server snapshot and refresh cadence.
 var globalConnectedServersCache connectedServersCache
 
-type obotConnectedServerLister struct{}
+type boeingConnectedServerLister struct{}
 
-func (obotConnectedServerLister) ConnectedMCPServers(ctx context.Context) ([]ConnectedServer, error) {
+func (boeingConnectedServerLister) ConnectedMCPServers(ctx context.Context) ([]ConnectedServer, error) {
 	if cached, ok := globalConnectedServersCache.get(); ok {
 		return cached, nil
 	}
@@ -93,16 +93,16 @@ func fetchConnectedMCPServers(ctx context.Context) ([]ConnectedServer, error) {
 	clientCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
 
-	client, err := mcp.NewClient(clientCtx, "obot-connected-servers", mcp.Server{
+	client, err := mcp.NewClient(clientCtx, "boeing-connected-servers", mcp.Server{
 		BaseURL: searchURL,
 		Headers: headers,
 	})
 	if err != nil {
-		return nil, fmt.Errorf("connect to obot-connected-servers: %w", err)
+		return nil, fmt.Errorf("connect to boeing-connected-servers: %w", err)
 	}
 	defer client.Close(true)
 
-	result, err := client.Call(clientCtx, "obot_list_connected_mcp_servers", map[string]any{})
+	result, err := client.Call(clientCtx, "boeing_list_connected_mcp_servers", map[string]any{})
 	if err != nil {
 		return nil, err
 	}

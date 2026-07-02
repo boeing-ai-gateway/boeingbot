@@ -7,7 +7,7 @@ import (
 	"os/exec"
 	"syscall"
 
-	"github.com/obot-platform/nanobot/pkg/system"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/system"
 )
 
 func Cmd(ctx context.Context, command string, args ...string) *exec.Cmd {

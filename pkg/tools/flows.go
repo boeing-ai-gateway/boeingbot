@@ -6,9 +6,9 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 func (s *Service) getPrompt(ctx context.Context, prompt string, args map[string]string) (string, error) {
@@ -37,7 +37,7 @@ func (s *Service) newGlobals(ctx context.Context, vars map[string]any, opt ...Ca
 	data["prompt"] = func(target string, args map[string]string) (string, error) {
 		return s.getPrompt(ctx, target, args)
 	}
-	data["nanobot"] = attr
+	data["boeingbot"] = attr
 	data["call"] = func(target string, args map[string]any) (map[string]any, error) {
 		return s.callFromScript(ctx, target, args, CallOptions{
 			ProgressToken: complete.Complete(opt...).ProgressToken,

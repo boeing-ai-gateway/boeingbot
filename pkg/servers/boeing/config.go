@@ -1,11 +1,11 @@
-package obot
+package boeing
 
 import (
 	"context"
 	"fmt"
 	"net/http"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 )
 
 type Config struct {
@@ -20,9 +20,9 @@ func GetConfig(ctx context.Context) (Config, error) {
 	}
 
 	envMap := session.GetEnvMap()
-	baseURL := envMap["OBOT_URL"]
+	baseURL := envMap["BOEING_URL"]
 	if baseURL == "" {
-		return Config{}, fmt.Errorf("OBOT_URL is not configured")
+		return Config{}, fmt.Errorf("BOEING_URL is not configured")
 	}
 
 	var authHeader string

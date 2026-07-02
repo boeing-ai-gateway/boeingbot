@@ -11,8 +11,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 	"sigs.k8s.io/yaml"
 )
 
@@ -213,7 +213,7 @@ func (r *resource) read(ctx context.Context) ([]byte, error) {
 			return nil, err
 		}
 
-		// Try to read nanobot.yaml (may or may not exist)
+		// Try to read boeingbot.yaml (may or may not exist)
 		var yamlData []byte
 		if data, err := os.ReadFile(f); err == nil {
 			yamlData = data
@@ -228,7 +228,7 @@ func (r *resource) read(ctx context.Context) ([]byte, error) {
 			}
 
 			if hasMd {
-				// Directory mode: merge nanobot.yaml (if any) with markdown agents
+				// Directory mode: merge boeingbot.yaml (if any) with markdown agents
 				return loadFromDirectory(r.url, yamlData)
 			}
 		}
@@ -286,7 +286,7 @@ func (r *resource) fileToRead() (string, error) {
 	}
 
 	if s.IsDir() {
-		path = filepath.Join(path, "nanobot.yaml")
+		path = filepath.Join(path, "boeingbot.yaml")
 	}
 
 	return path, nil
@@ -327,7 +327,7 @@ func gitRead(ctx context.Context, parts []string, ref string) ([]byte, error) {
 	owner, repo := parts[1], parts[2]
 	path := strings.Join(parts[3:], "/")
 	if path == "" {
-		path = "nanobot.yaml"
+		path = "boeingbot.yaml"
 	}
 
 	if ref == "" {
@@ -340,7 +340,7 @@ func gitRead(ctx context.Context, parts []string, ref string) ([]byte, error) {
 
 func statics(name string) *resource {
 	switch name {
-	case "nanobot.ui":
+	case "boeingbot.ui":
 		return &resource{
 			resourceType: "static",
 			static:       &UI,

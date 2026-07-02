@@ -14,9 +14,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/mcp/auditlogs"
-	"github.com/obot-platform/nanobot/pkg/uuid"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp/auditlogs"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/uuid"
 	"github.com/tidwall/gjson"
 )
 
@@ -133,7 +133,7 @@ func (h HTTPServerOptions) Complete() HTTPServerOptions {
 	}
 
 	if h.ResourceName == "" {
-		h.ResourceName = "Nanobot MCP Server"
+		h.ResourceName = "Boeingbot MCP Server"
 	}
 	return h
 }
@@ -469,7 +469,7 @@ func (h *HTTPServer) serveHTTP(rw http.ResponseWriter, req *http.Request) {
 	}
 
 	session, err := NewServerSession(h.ctx, h.MessageHandler, ServerSessionOptions{
-		DefaultAgent: req.Header.Get("X-Nanobot-Default-Agent"),
+		DefaultAgent: req.Header.Get("X-Boeingbot-Default-Agent"),
 	})
 	if err != nil {
 		http.Error(rw, fmt.Sprintf(`{"http_error": "Failed to create session: %v"}`, err), http.StatusInternalServerError)
@@ -481,10 +481,10 @@ func (h *HTTPServer) serveHTTP(rw http.ResponseWriter, req *http.Request) {
 	session.session.sessionManager = h.sessions
 	session.session.SetEnv(h.getEnv(req))
 
-	if desc := req.Header.Get("X-Nanobot-Description"); desc != "" {
+	if desc := req.Header.Get("X-Boeingbot-Description"); desc != "" {
 		session.session.Set("description", desc)
 	}
-	if taskURI := req.Header.Get("X-Nanobot-Task-URI"); taskURI != "" {
+	if taskURI := req.Header.Get("X-Boeingbot-Task-URI"); taskURI != "" {
 		session.session.Set("taskURI", taskURI)
 	}
 
@@ -641,7 +641,7 @@ func (h *HTTPServer) ensureInternalSession(ctx context.Context) (*ServerSession,
 		JSONRPC: "2.0",
 		ID:      "healthz-initialize",
 		Method:  "initialize",
-		Params:  []byte(`{"capabilities":{},"clientInfo":{"name":"nanobot-internal"},"protocolVersion":"2025-06-18"}`),
+		Params:  []byte(`{"capabilities":{},"clientInfo":{"name":"boeingbot-internal"},"protocolVersion":"2025-06-18"}`),
 	}); err != nil {
 		session.Close(true)
 		return nil, fmt.Errorf("initialize failed: %w", err)
@@ -717,7 +717,7 @@ func (h *HTTPServer) getEnv(req *http.Request) map[string]string {
 		env["http:bearer-token"] = token
 	}
 	for k, v := range req.Header {
-		if key, ok := strings.CutPrefix(k, "X-Nanobot-Env-"); ok {
+		if key, ok := strings.CutPrefix(k, "X-Boeingbot-Env-"); ok {
 			env[key] = strings.Join(v, ", ")
 		}
 	}

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 	"sigs.k8s.io/yaml"
 )
 
@@ -37,7 +37,7 @@ func unmarshalConfig(t *testing.T, data []byte) types.Config {
 func TestResourceRead_FileSkipsDirectoryLogic(t *testing.T) {
 	r := &resource{
 		resourceType: "path",
-		url:          "testdata/directory-yaml-and-markdown/nanobot.yaml",
+		url:          "testdata/directory-yaml-and-markdown/boeingbot.yaml",
 	}
 
 	data, err := r.read(context.Background())
@@ -80,7 +80,7 @@ func TestResourceRead_DirectoryLoadsMarkdown(t *testing.T) {
 }
 
 // TestResourceRead_DirectoryYAMLOnly verifies that when the resource URL points
-// to a directory that has nanobot.yaml but no agents/ markdown files, the YAML
+// to a directory that has boeingbot.yaml but no agents/ markdown files, the YAML
 // config is returned as-is.
 func TestResourceRead_DirectoryYAMLOnly(t *testing.T) {
 	r := &resource{
@@ -96,7 +96,7 @@ func TestResourceRead_DirectoryYAMLOnly(t *testing.T) {
 	cfg := unmarshalConfig(t, data)
 
 	if _, ok := cfg.Agents["myagent"]; !ok {
-		t.Error("expected 'myagent' from nanobot.yaml")
+		t.Error("expected 'myagent' from boeingbot.yaml")
 	}
 
 	if agent := cfg.Agents["myagent"]; agent.Name != "YAML Only Agent" {
@@ -109,7 +109,7 @@ func TestResourceRead_DirectoryYAMLOnly(t *testing.T) {
 func TestResourceRead_FileNotExist(t *testing.T) {
 	r := &resource{
 		resourceType: "path",
-		url:          "testdata/nonexistent/nanobot.yaml",
+		url:          "testdata/nonexistent/boeingbot.yaml",
 	}
 
 	_, err := r.read(context.Background())
@@ -123,7 +123,7 @@ func TestResourceRead_FileNotExist(t *testing.T) {
 func TestResourceRead_FileVsDirectory_AgentCount(t *testing.T) {
 	fileResource := &resource{
 		resourceType: "path",
-		url:          "testdata/directory-yaml-and-markdown/nanobot.yaml",
+		url:          "testdata/directory-yaml-and-markdown/boeingbot.yaml",
 	}
 	dirResource := &resource{
 		resourceType: "path",
@@ -149,7 +149,7 @@ func TestResourceRead_FileVsDirectory_AgentCount(t *testing.T) {
 		t.Error("directory path: expected agents from markdown, got none")
 	}
 
-	// Both should have the MCP server defined in nanobot.yaml
+	// Both should have the MCP server defined in boeingbot.yaml
 	if _, ok := fileCfg.MCPServers["myserver"]; !ok {
 		t.Error("file path: expected 'myserver' MCP server")
 	}

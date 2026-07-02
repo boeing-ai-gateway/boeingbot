@@ -4,14 +4,14 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/version"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/version"
 )
 
 type Server struct {
 	configDir        string
 	tools            mcp.ServerTools
-	newClient        func(context.Context) (*obotClient, error)
+	newClient        func(context.Context) (*boeingClient, error)
 	confirmOverwrite func(context.Context, string) (bool, error)
 }
 
@@ -24,10 +24,10 @@ func NewServer(configDir string) *Server {
 
 	s.tools = mcp.NewServerTools(
 		mcp.NewServerTool("searchSkills",
-			"Search the Obot skill catalog for skills available to the current agent.",
+			"Search the Boeing skill catalog for skills available to the current agent.",
 			s.searchSkills),
 		mcp.NewServerTool("installSkill",
-			"Download and install a skill from Obot into the local skills workspace.",
+			"Download and install a skill from Boeing into the local skills workspace.",
 			s.installSkill),
 		mcp.NewServerTool("deleteSkill",
 			"Delete an installed skill by its URI.",
@@ -137,7 +137,7 @@ func (s *Server) listTools(ctx context.Context, msg mcp.Message, _ mcp.ListTools
 
 func (s *Server) callTool(ctx context.Context, msg mcp.Message, payload mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	if !s.enabled(ctx) {
-		return nil, fmt.Errorf("OBOT_URL is not configured — nanobot skill tools require an Obot platform connection")
+		return nil, fmt.Errorf("BOEING_URL is not configured — boeingbot skill tools require a Boeing platform connection")
 	}
 	return s.tools.Call(ctx, msg, payload)
 }

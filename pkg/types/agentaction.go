@@ -3,7 +3,7 @@ package types
 import (
 	"encoding/json"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 )
 
 type UIAction struct {

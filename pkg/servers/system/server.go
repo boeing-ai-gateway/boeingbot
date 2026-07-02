@@ -17,10 +17,10 @@ import (
 	"time"
 
 	htmltomarkdown "github.com/JohannesKaufmann/html-to-markdown/v2"
-	"github.com/obot-platform/nanobot/pkg/fswatch"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
-	"github.com/obot-platform/nanobot/pkg/version"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/fswatch"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/version"
 	"golang.org/x/net/html"
 )
 
@@ -485,7 +485,7 @@ func (s *Server) bash(ctx context.Context, params BashParams) (string, error) {
 	cmd := exec.CommandContext(cmdCtx, "bash", "-c", params.Command)
 	cmd.Dir = workdir
 
-	env, err := s.obotMCPBashEnvVars(ctx, params.Command)
+	env, err := s.boeingMCPBashEnvVars(ctx, params.Command)
 	if err != nil {
 		return "", err
 	}

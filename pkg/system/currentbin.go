@@ -7,7 +7,7 @@ import (
 )
 
 func Bin() string {
-	if bin := os.Getenv("NANOBOT_BIN"); bin != "" {
+	if bin := os.Getenv("BOEINGBOT_BIN"); bin != "" {
 		return bin
 	}
 	return currentBin()

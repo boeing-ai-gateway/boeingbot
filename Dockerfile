@@ -16,7 +16,7 @@ RUN go mod download
 COPY . .
 
 # Build UI and binary
-RUN CI=true CGO_ENABLED=0 go generate ./... && go build -o nanobot .
+RUN CI=true CGO_ENABLED=0 go generate ./... && go build -o boeingbot .
 
 # Final stage
 FROM cgr.dev/chainguard/wolfi-base:latest AS runtime
@@ -44,14 +44,14 @@ RUN apk update && apk upgrade --no-cache && apk add --no-cache \
 ARG TARGETARCH
 RUN ARCH=$(if [ "${TARGETARCH}" = "amd64" ]; then echo "x64"; else echo "${TARGETARCH}"; fi) && \
     BINARY="mcp-cli-linux-${ARCH}" && \
-    wget -O release.json https://api.github.com/repos/obot-platform/mcp-cli/releases/latest && \
+    wget -O release.json https://api.github.com/repos/boeing-platform/mcp-cli/releases/latest && \
     VERSION=$(jq -r '.tag_name' release.json) && \
     CHECKSUMS_SHA256=$(jq -r '.assets[] | select(.name == "checksums.txt") | .digest | sub("^sha256:"; "")' release.json) && \
     BINARY_SHA256=$(jq -r --arg name "${BINARY}" '.assets[] | select(.name == $name) | .digest | sub("^sha256:"; "")' release.json) && \
     test -n "${VERSION}" && test -n "${CHECKSUMS_SHA256}" && test -n "${BINARY_SHA256}" && \
-    wget -O checksums.txt "https://github.com/obot-platform/mcp-cli/releases/download/${VERSION}/checksums.txt" && \
+    wget -O checksums.txt "https://github.com/boeing-platform/mcp-cli/releases/download/${VERSION}/checksums.txt" && \
     printf '%s  checksums.txt\n' "${CHECKSUMS_SHA256}" | sha256sum -c - && \
-    wget "https://github.com/obot-platform/mcp-cli/releases/download/${VERSION}/${BINARY}" && \
+    wget "https://github.com/boeing-platform/mcp-cli/releases/download/${VERSION}/${BINARY}" && \
     printf '%s  %s\n' "${BINARY_SHA256}" "${BINARY}" | sha256sum -c - && \
     sha256sum --ignore-missing -c checksums.txt && \
     mv "${BINARY}" /usr/bin/mcp-cli && \
@@ -65,35 +65,35 @@ RUN chmod +x /tmp/prefetch-tiktoken-encodings.sh && \
     rm /tmp/prefetch-tiktoken-encodings.sh
 
 # Create non-root user with home directory
-RUN adduser -D -h /home/nanobot -s /bin/bash nanobot
+RUN adduser -D -h /home/boeingbot -s /bin/bash boeingbot
 
 # Create data and config directories with proper ownership
-RUN mkdir -p /data /home/nanobot/.nanobot && \
-    chown -R nanobot:nanobot /data /home/nanobot
+RUN mkdir -p /data /home/boeingbot/.boeingbot && \
+    chown -R boeingbot:boeingbot /data /home/boeingbot
 
-USER nanobot
-WORKDIR /home/nanobot
+USER boeingbot
+WORKDIR /home/boeingbot
 
 # Set common env vars
-ENV HOME=/home/nanobot
-ENV NANOBOT_STATE=/data/nanobot.db
-ENV NANOBOT_RUN_LISTEN_ADDRESS=0.0.0.0:8080
+ENV HOME=/home/boeingbot
+ENV BOEINGBOT_STATE=/data/boeingbot.db
+ENV BOEINGBOT_RUN_LISTEN_ADDRESS=0.0.0.0:8080
 
 EXPOSE 8080
 
 # Define volume for persistent data
 VOLUME ["/data"]
 
-ENTRYPOINT ["/usr/local/bin/nanobot"]
+ENTRYPOINT ["/usr/local/bin/boeingbot"]
 CMD ["run"]
 
 # Release image
 FROM runtime AS release
 
-COPY nanobot /usr/local/bin/nanobot
+COPY boeingbot /usr/local/bin/boeingbot
 
 # Dev image
 FROM runtime AS dev
 
 # Copy the binary from builder
-COPY --from=builder /build/nanobot /usr/local/bin/nanobot
+COPY --from=builder /build/boeingbot /usr/local/bin/boeingbot

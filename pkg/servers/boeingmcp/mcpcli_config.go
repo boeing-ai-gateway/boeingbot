@@ -1,4 +1,4 @@
-package obotmcp
+package boeingmcp
 
 import (
 	"bytes"
@@ -56,9 +56,9 @@ func storageRoot(configDir string) string {
 	base := configDir
 	if base == "" {
 		if cwd, err := os.Getwd(); err == nil {
-			return filepath.Join(cwd, ".nanobot")
+			return filepath.Join(cwd, ".boeingbot")
 		}
-		return ".nanobot"
+		return ".boeingbot"
 	}
 
 	if !filepath.IsAbs(base) {
@@ -88,7 +88,7 @@ func buildConfig(servers []ConnectedServer) config {
 }
 
 func PrepareMCPCLIConfig(ctx context.Context, configDir string, force bool) (string, error) {
-	return prepareMCPCLIConfig(ctx, configDir, force, obotConnectedServerLister{})
+	return prepareMCPCLIConfig(ctx, configDir, force, boeingConnectedServerLister{})
 }
 
 func prepareMCPCLIConfig(ctx context.Context, configDir string, force bool, lister connectedServerLister) (string, error) {

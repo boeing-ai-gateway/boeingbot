@@ -3,7 +3,7 @@ package types
 import (
 	"context"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 )
 
 type Context struct {
@@ -16,15 +16,15 @@ type contextKey struct{}
 type internalLLMRequestTypeKey struct{}
 
 const (
-	InternalLLMRequestTypeHeader = "X-Nanobot-Internal-Request-Type"
-	ThreadTitleRequestType       = "nanobot.summary.thread_title"
+	InternalLLMRequestTypeHeader = "X-Boeingbot-Internal-Request-Type"
+	ThreadTitleRequestType       = "boeingbot.summary.thread_title"
 )
 
-func WithNanobotContext(ctx context.Context, nc Context) context.Context {
+func WithBoeingbotContext(ctx context.Context, nc Context) context.Context {
 	return context.WithValue(ctx, contextKey{}, nc)
 }
 
-func NanobotContext(ctx context.Context) Context {
+func BoeingbotContext(ctx context.Context) Context {
 	c, _ := ctx.Value(contextKey{}).(Context)
 	return c
 }

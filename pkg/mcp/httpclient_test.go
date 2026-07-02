@@ -9,7 +9,7 @@ import (
 )
 
 func TestHTTPClientPassthroughHeaders(t *testing.T) {
-	incoming := httptest.NewRequest(http.MethodPost, "http://nanobot.example/mcp", nil)
+	incoming := httptest.NewRequest(http.MethodPost, "http://boeingbot.example/mcp", nil)
 	incoming.Header.Set("X-Passthrough", "from-request")
 	incoming.Header.Add("X-Passthrough", "from-request-1")
 	incoming.Header.Set("X-Static", "from-request")

@@ -5,4 +5,4 @@ mcpServers:
   - myserver
 ---
 
-A markdown agent using an LLM provider from nanobot.yaml.
+A markdown agent using an LLM provider from boeingbot.yaml.

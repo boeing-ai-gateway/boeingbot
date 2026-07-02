@@ -22,7 +22,7 @@ func TestStartOutboundSpanExportsRealOperationSpan(t *testing.T) {
 	})
 
 	ctx, span := startOutboundSpan(context.Background(), "mcp.tools.call",
-		attribute.String("mcp.server.name", "obot"),
+		attribute.String("mcp.server.name", "boeing"),
 		attribute.String("mcp.tool.name", "search"),
 	)
 	if span == nil {
@@ -47,8 +47,8 @@ func TestStartOutboundSpanExportsRealOperationSpan(t *testing.T) {
 			break
 		}
 	}
-	if serverName != "obot" {
-		t.Fatalf("expected mcp.server.name %q, got %q", "obot", serverName)
+	if serverName != "boeing" {
+		t.Fatalf("expected mcp.server.name %q, got %q", "boeing", serverName)
 	}
 }
 

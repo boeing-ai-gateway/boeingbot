@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 type TodoItem struct {
@@ -43,8 +43,8 @@ func (s *Server) readTodoResource(ctx context.Context, uri string) (*mcp.ReadRes
 	// Get session ID
 	sessionID, _ := types.GetSessionAndAccountID(ctx)
 
-	// Read from .nanobot/<sessionId>/status/todo.json
-	todoPath := filepath.Join(".nanobot", sessionID, "status", "todo.json")
+	// Read from .boeingbot/<sessionId>/status/todo.json
+	todoPath := filepath.Join(".boeingbot", sessionID, "status", "todo.json")
 
 	// Check if file exists
 	var contentStr string
@@ -97,8 +97,8 @@ func (s *Server) todoWrite(ctx context.Context, params TodoWriteParams) (string,
 	// Get session ID
 	sessionID, _ := types.GetSessionAndAccountID(ctx)
 
-	// Write to .nanobot/<sessionId>/status/todo.json
-	todoPath := filepath.Join(".nanobot", sessionID, "status", "todo.json")
+	// Write to .boeingbot/<sessionId>/status/todo.json
+	todoPath := filepath.Join(".boeingbot", sessionID, "status", "todo.json")
 
 	// Create directories
 	if err := os.MkdirAll(filepath.Dir(todoPath), 0755); err != nil {

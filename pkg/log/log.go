@@ -12,7 +12,7 @@ import (
 )
 
 var (
-	debugs            = parseDebugTokens(os.Getenv("NANOBOT_DEBUG"))
+	debugs            = parseDebugTokens(os.Getenv("BOEINGBOT_DEBUG"))
 	EnableMessages    = hasDebugToken("messages")
 	EnableProgress    = hasDebugToken("progress")
 	EnableUI          = hasDebugToken("ui")
@@ -53,7 +53,7 @@ func ConfigureSlog(debug, trace bool) {
 }
 
 func Messages(_ context.Context, server string, out bool, data []byte) {
-	if !EnableUI && server == "nanobot.ui" {
+	if !EnableUI && server == "boeingbot.ui" {
 		return
 	}
 

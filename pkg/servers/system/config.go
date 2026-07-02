@@ -8,10 +8,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/servers/obotmcp"
-	"github.com/obot-platform/nanobot/pkg/skillformat"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/boeingmcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/skillformat"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 var allowedPermsToTools = map[string][]string{
@@ -33,10 +33,10 @@ func (s *Server) config(ctx context.Context, params types.AgentConfigHook) (type
 	if session != nil {
 		envMap = session.GetEnvMap()
 	}
-	if agent := params.Agent; agent != nil && agent.Name != "nanobot.summary" {
+	if agent := params.Agent; agent != nil && agent.Name != "boeingbot.summary" {
 		if agent.Model == "" {
 			// Ensure the model is set so that we count tokens accordingly for compaction.
-			agent.Model = envMap["NANOBOT_DEFAULT_MODEL"]
+			agent.Model = envMap["BOEINGBOT_DEFAULT_MODEL"]
 			if agent.Model == "" {
 				agent.Model = s.defaultModel
 			}
@@ -44,7 +44,7 @@ func (s *Server) config(ctx context.Context, params types.AgentConfigHook) (type
 
 		for _, perm := range agent.Permissions.Allowed(maps.Keys(allowedPermsToTools)) {
 			for _, tool := range allowedPermsToTools[perm] {
-				agent.Tools = append(agent.Tools, "nanobot.system/"+tool)
+				agent.Tools = append(agent.Tools, "boeingbot.system/"+tool)
 			}
 
 			if perm == "skills" {
@@ -70,20 +70,20 @@ func (s *Server) config(ctx context.Context, params types.AgentConfigHook) (type
 						skillsPrompt.WriteString("\n")
 					}
 
-					if envMap["OBOT_URL"] != "" {
-						skillsPrompt.WriteString("\nWhen you need a new skill that is not already installed, use the searchSkills tool to search Obot.\n")
+					if envMap["BOEING_URL"] != "" {
+						skillsPrompt.WriteString("\nWhen you need a new skill that is not already installed, use the searchSkills tool to search Boeing.\n")
 					}
 					// Append to agent instructions
 					agent.Instructions.Instructions += skillsPrompt.String()
 				}
 
 				// Make workflow and artifact tools available to agents with skills permission.
-				agent.Tools = append(agent.Tools, "nanobot.workflow-tools")
-				agent.Tools = append(agent.Tools, "nanobot.artifacts")
-				agent.Tools = append(agent.Tools, "nanobot.tasks")
+				agent.Tools = append(agent.Tools, "boeingbot.workflow-tools")
+				agent.Tools = append(agent.Tools, "boeingbot.artifacts")
+				agent.Tools = append(agent.Tools, "boeingbot.tasks")
 
-				if envMap["OBOT_URL"] != "" {
-					agent.Tools = append(agent.Tools, "nanobot.skills")
+				if envMap["BOEING_URL"] != "" {
+					agent.Tools = append(agent.Tools, "boeingbot.skills")
 				}
 			}
 		}
@@ -118,18 +118,18 @@ Do NOT put skill files in the session directory or workflow directory.
 		if params.MCPServers == nil {
 			params.MCPServers = make(map[string]types.AgentConfigHookMCPServer, 4)
 		}
-		params.MCPServers["nanobot.system"] = types.AgentConfigHookMCPServer{}
-		params.MCPServers["nanobot.workflows"] = types.AgentConfigHookMCPServer{}
-		params.MCPServers["nanobot.workflow-tools"] = types.AgentConfigHookMCPServer{}
-		params.MCPServers["nanobot.artifacts"] = types.AgentConfigHookMCPServer{}
-		params.MCPServers["nanobot.tasks"] = types.AgentConfigHookMCPServer{}
-		if envMap["OBOT_URL"] != "" && agent.Permissions != nil && agent.Permissions.IsAllowed("skills") {
-			params.MCPServers["nanobot.skills"] = types.AgentConfigHookMCPServer{}
+		params.MCPServers["boeingbot.system"] = types.AgentConfigHookMCPServer{}
+		params.MCPServers["boeingbot.workflows"] = types.AgentConfigHookMCPServer{}
+		params.MCPServers["boeingbot.workflow-tools"] = types.AgentConfigHookMCPServer{}
+		params.MCPServers["boeingbot.artifacts"] = types.AgentConfigHookMCPServer{}
+		params.MCPServers["boeingbot.tasks"] = types.AgentConfigHookMCPServer{}
+		if envMap["BOEING_URL"] != "" && agent.Permissions != nil && agent.Permissions.IsAllowed("skills") {
+			params.MCPServers["boeingbot.skills"] = types.AgentConfigHookMCPServer{}
 		}
 
-		obotmcp.ConfigureIntegration(ctx, agent, &params)
+		boeingmcp.ConfigureIntegration(ctx, agent, &params)
 
-		if envMap["OBOT_URL"] != "" {
+		if envMap["BOEING_URL"] != "" {
 			agent.Instructions.Instructions += messagePolicyPrompt
 		}
 	}

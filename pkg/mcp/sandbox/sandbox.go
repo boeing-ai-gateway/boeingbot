@@ -17,9 +17,9 @@ import (
 
 	"log/slog"
 
-	"github.com/obot-platform/nanobot/pkg/supervise"
-	"github.com/obot-platform/nanobot/pkg/uuid"
-	"github.com/obot-platform/nanobot/pkg/version"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/supervise"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/uuid"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/version"
 )
 
 var (
@@ -187,11 +187,11 @@ func NewCmd(ctx context.Context, sandbox Command) (*Cmd, error) {
 		return nil, fmt.Errorf("failed to get user cache directory: %w", err)
 	}
 
-	containerName := fmt.Sprintf("nanobot-%s", strings.Split(uuid.String(), "-")[0])
+	containerName := fmt.Sprintf("boeingbot-%s", strings.Split(uuid.String(), "-")[0])
 	dockerArgs := []string{"run",
 		"-i", "--name", containerName}
 
-	cacheDir = filepath.Join(cacheDir, "nanobot")
+	cacheDir = filepath.Join(cacheDir, "boeingbot")
 	for _, dir := range []string{".cache", ".npm", "go/pkg"} {
 		if err := os.MkdirAll(filepath.Join(cacheDir, dir), 0755); err != nil {
 			return nil, fmt.Errorf("failed to create cache directory: %w", err)
@@ -299,7 +299,7 @@ COPY %s /mcp`, baseImage, uid, gid, srcPath))
 }
 
 func dockerFileToTar(dockerfile string) io.Reader {
-	dockerfile = strings.ReplaceAll(dockerfile, "${NANOBOT_IMAGE}", version.BaseImage)
+	dockerfile = strings.ReplaceAll(dockerfile, "${BOEINGBOT_IMAGE}", version.BaseImage)
 	var buf bytes.Buffer
 	t := tar.NewWriter(&buf)
 	if err := t.WriteHeader(&tar.Header{
@@ -319,7 +319,7 @@ func dockerFileToTar(dockerfile string) io.Reader {
 
 func buildBaseImage(ctx context.Context, config Command) (string, error) {
 	slog.Info("building base image")
-	f, err := os.CreateTemp("", "nanobot-dockerfile-*.id")
+	f, err := os.CreateTemp("", "boeingbot-dockerfile-*.id")
 	if err != nil {
 		return "", fmt.Errorf("failed to create temp file for dockerfile: %w", err)
 	}

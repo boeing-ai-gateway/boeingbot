@@ -40,7 +40,7 @@ func NewTLSServer(targetPort int) (*TLSServer, error) {
 	caTemplate := &x509.Certificate{
 		SerialNumber: big.NewInt(1),
 		Subject: pkix.Name{
-			Organization: []string{"Nanobot Temp CA"},
+			Organization: []string{"Boeingbot Temp CA"},
 		},
 		NotBefore:             time.Now(),
 		NotAfter:              time.Now().Add(24 * time.Hour),
@@ -131,7 +131,7 @@ func (s *TLSServer) GenerateClientCert() ([]byte, []byte, error) {
 	clientTemplate := &x509.Certificate{
 		SerialNumber: big.NewInt(3),
 		Subject: pkix.Name{
-			Organization: []string{"Nanobot Client"},
+			Organization: []string{"Boeingbot Client"},
 		},
 		NotBefore:   time.Now(),
 		NotAfter:    time.Now().Add(24 * time.Hour),

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 func TestLoadBuiltinAgents(t *testing.T) {
@@ -21,8 +21,8 @@ func TestLoadBuiltinAgents(t *testing.T) {
 		t.Fatalf("unexpected error loading builtin agents: %v", err)
 	}
 
-	// Verify that nanobot agent was loaded
-	expectedAgents := []string{"nanobot"}
+	// Verify that boeingbot agent was loaded
+	expectedAgents := []string{"boeingbot"}
 
 	for _, agentName := range expectedAgents {
 		agent, exists := cfg.Agents[agentName]
@@ -48,7 +48,7 @@ func TestLoadBuiltinAgents_ConflictError(t *testing.T) {
 	// Create a config with an existing agent that conflicts with builtin
 	cfg := &types.Config{
 		Agents: map[string]types.Agent{
-			"nanobot": {
+			"boeingbot": {
 				HookAgent: types.HookAgent{
 					Name: "My Custom Explorer",
 				},
@@ -65,8 +65,8 @@ func TestLoadBuiltinAgents_ConflictError(t *testing.T) {
 	if !strings.Contains(err.Error(), "cannot override built-in agent") {
 		t.Errorf("expected error message about overriding builtin agent, got: %v", err)
 	}
-	if !strings.Contains(err.Error(), "nanobot") {
-		t.Errorf("expected error message to mention 'nanobot', got: %v", err)
+	if !strings.Contains(err.Error(), "boeingbot") {
+		t.Errorf("expected error message to mention 'boeingbot', got: %v", err)
 	}
 }
 
@@ -80,19 +80,19 @@ func TestLoad_WithBuiltinAgents(t *testing.T) {
 		t.Fatalf("unexpected error loading config with builtin agents: %v", err)
 	}
 
-	// Should have the main agent from testdata plus nanobot
+	// Should have the main agent from testdata plus boeingbot
 	if len(cfg.Agents) < 2 {
-		t.Errorf("expected at least 2 agents (main + nanobot), got %d", len(cfg.Agents))
+		t.Errorf("expected at least 2 agents (main + boeingbot), got %d", len(cfg.Agents))
 	}
 
-	// Check that nanobot exists
-	agent, exists := cfg.Agents["nanobot"]
+	// Check that boeingbot exists
+	agent, exists := cfg.Agents["boeingbot"]
 	if !exists {
-		t.Errorf("expected builtin agent 'nanobot' to be loaded")
+		t.Errorf("expected builtin agent 'boeingbot' to be loaded")
 	} else {
 		// Verify instructions are present
 		if agent.Instructions.Instructions == "" {
-			t.Errorf("builtin agent 'nanobot' should have instructions")
+			t.Errorf("builtin agent 'boeingbot' should have instructions")
 		}
 	}
 }
@@ -111,9 +111,9 @@ func TestLoad_WithoutBuiltinAgents(t *testing.T) {
 		t.Errorf("expected exactly 1 agent (main), got %d", len(cfg.Agents))
 	}
 
-	// Verify nanobot does NOT exist
-	if _, exists := cfg.Agents["nanobot"]; exists {
-		t.Errorf("did not expect builtin agent 'nanobot' when includeDefaultAgents=false")
+	// Verify boeingbot does NOT exist
+	if _, exists := cfg.Agents["boeingbot"]; exists {
+		t.Errorf("did not expect builtin agent 'boeingbot' when includeDefaultAgents=false")
 	}
 }
 

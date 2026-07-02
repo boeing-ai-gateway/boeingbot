@@ -9,12 +9,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/obot-platform/nanobot/pkg/fswatch"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/session"
-	"github.com/obot-platform/nanobot/pkg/types"
-	"github.com/obot-platform/nanobot/pkg/uuid"
-	"github.com/obot-platform/nanobot/pkg/version"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/fswatch"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/session"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/uuid"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/version"
 	"gorm.io/gorm"
 )
 
@@ -495,14 +495,14 @@ func (s *Server) cancelTask(taskURI string) {
 }
 
 func (s *Server) startChat(ctx context.Context, task session.ScheduledTask) (string, error) {
-	client, err := mcp.NewClient(ctx, "nanobot-scheduler", mcp.Server{
+	client, err := mcp.NewClient(ctx, "boeingbot-scheduler", mcp.Server{
 		BaseURL: s.loopbackURL,
 		Headers: map[string]string{
-			"X-Nanobot-Description": task.Name,
-			"X-Nanobot-Task-URI":    task.TaskURI,
+			"X-Boeingbot-Description": task.Name,
+			"X-Boeingbot-Task-URI":    task.TaskURI,
 		},
 	}, mcp.ClientOption{
-		ClientName: "nanobot-scheduler",
+		ClientName: "boeingbot-scheduler",
 		OnMessage: func(_ context.Context, msg mcp.Message) error {
 			return nil
 		},
@@ -519,7 +519,7 @@ func (s *Server) startChat(ctx context.Context, task session.ScheduledTask) (str
 	// completes. That way the normal sessions.Store at httpserver.go:461
 	// persists the final session state before we disconnect, instead of
 	// firing AsyncMetaKey and tearing the client down while messages are
-	// still being produced in memory (see obot-platform/obot#6217).
+	// still being produced in memory (see boeing-ai-gateway/boeing#6217).
 	//
 	// Parent on s.ctx rather than the caller's ctx so the manual start_task
 	// tool's HTTP handler returning doesn't kill the in-flight chat, while
@@ -529,7 +529,7 @@ func (s *Server) startChat(ctx context.Context, task session.ScheduledTask) (str
 	s.wg.Go(func() {
 		defer cancel()
 		defer client.Close(false)
-		if _, err := client.Call(callCtx, types.AgentTool+"nanobot", map[string]any{
+		if _, err := client.Call(callCtx, types.AgentTool+"boeingbot", map[string]any{
 			"prompt": task.Prompt + "\n\nThis is an automated scheduled task. Execute immediately without asking for confirmation or approval.",
 		}, mcp.CallOption{
 			ProgressToken: uuid.String(),

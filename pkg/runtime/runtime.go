@@ -7,24 +7,24 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/obot-platform/nanobot/pkg/agents"
-	"github.com/obot-platform/nanobot/pkg/complete"
-	"github.com/obot-platform/nanobot/pkg/llm"
-	"github.com/obot-platform/nanobot/pkg/mcp"
-	"github.com/obot-platform/nanobot/pkg/mcp/auditlogs"
-	"github.com/obot-platform/nanobot/pkg/sampling"
-	"github.com/obot-platform/nanobot/pkg/servers/agent"
-	"github.com/obot-platform/nanobot/pkg/servers/artifacts"
-	"github.com/obot-platform/nanobot/pkg/servers/meta"
-	"github.com/obot-platform/nanobot/pkg/servers/obotmcp"
-	"github.com/obot-platform/nanobot/pkg/servers/skills"
-	"github.com/obot-platform/nanobot/pkg/servers/system"
-	"github.com/obot-platform/nanobot/pkg/servers/tasks"
-	"github.com/obot-platform/nanobot/pkg/servers/workflows"
-	"github.com/obot-platform/nanobot/pkg/session"
-	"github.com/obot-platform/nanobot/pkg/sessiondata"
-	"github.com/obot-platform/nanobot/pkg/tools"
-	"github.com/obot-platform/nanobot/pkg/types"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/agents"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/complete"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/llm"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp/auditlogs"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/sampling"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/agent"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/artifacts"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/meta"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/boeingmcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/skills"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/system"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/tasks"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/servers/workflows"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/session"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/sessiondata"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/tools"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/types"
 )
 
 type Runtime struct {
@@ -121,36 +121,36 @@ func NewRuntime(ctx context.Context, cfg llm.Config, opts ...Options) (*Runtime,
 		opt:       opt,
 	}
 
-	registry.AddServer("nanobot.meta", func(string) mcp.MessageHandler {
+	registry.AddServer("boeingbot.meta", func(string) mcp.MessageHandler {
 		return meta.NewServer(sessiondata.NewData(r), opt.ConfigDir)
 	})
 
-	registry.AddServer("nanobot.agent", func(name string) mcp.MessageHandler {
+	registry.AddServer("boeingbot.agent", func(name string) mcp.MessageHandler {
 		return agent.NewServer(sessiondata.NewData(r), r, agentsService, name)
 	})
 
-	registry.AddServer("nanobot.system", func(string) mcp.MessageHandler {
+	registry.AddServer("boeingbot.system", func(string) mcp.MessageHandler {
 		return system.NewServer(opt.DefaultModel, opt.ConfigDir)
 	})
 
-	registry.AddServer("nanobot.workflows", func(string) mcp.MessageHandler {
+	registry.AddServer("boeingbot.workflows", func(string) mcp.MessageHandler {
 		return workflows.NewServer()
 	})
 
-	registry.AddServer("nanobot.workflow-tools", func(string) mcp.MessageHandler {
+	registry.AddServer("boeingbot.workflow-tools", func(string) mcp.MessageHandler {
 		return workflows.NewToolsServer()
 	})
 
-	registry.AddServer("nanobot.artifacts", func(string) mcp.MessageHandler {
+	registry.AddServer("boeingbot.artifacts", func(string) mcp.MessageHandler {
 		return artifacts.NewServer()
 	})
 
-	registry.AddServer("nanobot.skills", func(string) mcp.MessageHandler {
+	registry.AddServer("boeingbot.skills", func(string) mcp.MessageHandler {
 		return skills.NewServer(opt.ConfigDir)
 	})
 
-	registry.AddServer("nanobot.obot-mcp-cli", func(string) mcp.MessageHandler {
-		return obotmcp.NewServer(opt.ConfigDir)
+	registry.AddServer("boeingbot.boeing-mcp-cli", func(string) mcp.MessageHandler {
+		return boeingmcp.NewServer(opt.ConfigDir)
 	})
 
 	if opt.LoopbackURL != "" && opt.Store != nil {
@@ -159,7 +159,7 @@ func NewRuntime(ctx context.Context, cfg llm.Config, opts ...Options) (*Runtime,
 			return nil, fmt.Errorf("failed to start task server: %w", err)
 		}
 		r.taskServer = taskServer
-		registry.AddServer("nanobot.tasks", func(string) mcp.MessageHandler {
+		registry.AddServer("boeingbot.tasks", func(string) mcp.MessageHandler {
 			return taskServer
 		})
 	}

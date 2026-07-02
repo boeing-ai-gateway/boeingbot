@@ -9,13 +9,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/boeing-ai-gateway/boeingbot/pkg/mcp"
 )
 
 func artifactTestContext(baseURL string, env map[string]string) context.Context {
 	session := &mcp.Session{}
 	session.SetEnv(map[string]string{
-		"OBOT_URL": baseURL,
+		"BOEING_URL": baseURL,
 	})
 	session.AddEnv(env)
 	return mcp.WithSession(context.Background(), session)
