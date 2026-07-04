@@ -1,0 +1,37 @@
+# syntax=docker/dockerfile:1
+# Local build with vendored dependencies
+
+FROM golang:1.26-alpine AS builder
+
+RUN apk add --no-cache git
+
+WORKDIR /build
+
+# Copy everything including vendor
+COPY . .
+
+# Build with vendor
+RUN CGO_ENABLED=0 go build -mod=vendor -o /boeingbot .
+
+# Runtime
+FROM alpine:3.20
+
+RUN apk add --no-cache bash git curl wget jq coreutils grep sed ca-certificates
+
+RUN adduser -D -h /home/boeingbot -s /bin/bash boeingbot
+RUN mkdir -p /data && chown -R boeingbot:boeingbot /data
+
+COPY --from=builder /boeingbot /usr/local/bin/boeingbot
+
+USER boeingbot
+WORKDIR /home/boeingbot
+
+ENV HOME=/home/boeingbot
+ENV BOEINGBOT_STATE=/data/boeingbot.db
+ENV BOEINGBOT_RUN_LISTEN_ADDRESS=0.0.0.0:8080
+
+EXPOSE 8080
+VOLUME ["/data"]
+
+ENTRYPOINT ["/usr/local/bin/boeingbot"]
+CMD ["run"]

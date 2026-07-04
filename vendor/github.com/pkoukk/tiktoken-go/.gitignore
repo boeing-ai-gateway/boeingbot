@@ -1,0 +1,10 @@
+coverage.out
+.idea/
+vendor/
+.DS_Store
+.vscode
+*.swp
+.go-version
+*.prof
+tiktoken-go.test
+benchmark_results/

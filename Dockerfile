@@ -44,14 +44,14 @@ RUN apk update && apk upgrade --no-cache && apk add --no-cache \
 ARG TARGETARCH
 RUN ARCH=$(if [ "${TARGETARCH}" = "amd64" ]; then echo "x64"; else echo "${TARGETARCH}"; fi) && \
     BINARY="mcp-cli-linux-${ARCH}" && \
-    wget -O release.json https://api.github.com/repos/boeing-platform/mcp-cli/releases/latest && \
+    wget -O release.json https://api.github.com/repos/boeing-ai-gateway/mcp-cli/releases/latest && \
     VERSION=$(jq -r '.tag_name' release.json) && \
     CHECKSUMS_SHA256=$(jq -r '.assets[] | select(.name == "checksums.txt") | .digest | sub("^sha256:"; "")' release.json) && \
     BINARY_SHA256=$(jq -r --arg name "${BINARY}" '.assets[] | select(.name == $name) | .digest | sub("^sha256:"; "")' release.json) && \
     test -n "${VERSION}" && test -n "${CHECKSUMS_SHA256}" && test -n "${BINARY_SHA256}" && \
-    wget -O checksums.txt "https://github.com/boeing-platform/mcp-cli/releases/download/${VERSION}/checksums.txt" && \
+    wget -O checksums.txt "https://github.com/boeing-ai-gateway/mcp-cli/releases/download/${VERSION}/checksums.txt" && \
     printf '%s  checksums.txt\n' "${CHECKSUMS_SHA256}" | sha256sum -c - && \
-    wget "https://github.com/boeing-platform/mcp-cli/releases/download/${VERSION}/${BINARY}" && \
+    wget "https://github.com/boeing-ai-gateway/mcp-cli/releases/download/${VERSION}/${BINARY}" && \
     printf '%s  %s\n' "${BINARY_SHA256}" "${BINARY}" | sha256sum -c - && \
     sha256sum --ignore-missing -c checksums.txt && \
     mv "${BINARY}" /usr/bin/mcp-cli && \
